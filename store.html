@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta name="google-site-verification" content="OtJ7m4SuJTFNH1Fa-AJuTfOUakQ8LzdbLxsm98Dp62o" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر ميزان بهاء العالمي | Mizan Baha Global Store</title>
+    <style>
+        :root {
+            --bg: #070c18;
+            --surface: #0d1526;
+            --card: #121f38;
+            --card-2: #172848;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --gold: #f59e0b;
+            --gold-2: #fbbf24;
+            --green: #10b981;
+            --green-dark: #059669;
+            --blue: #2563eb;
+            --blue-dark: #1d4ed8;
+            --teal: #0d9488;
+            --red: #ef4444;
+            --border: rgba(148, 163, 184, 0.22);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 20px 15px;
+            line-height: 1.6;
+        }
+        .container { max-width: 700px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { font-size: 1.8rem; color: var(--gold); margin-bottom: 10px; }
+        .header p { font-size: 1rem; color: var(--muted); }
+        .founder { margin-top: 15px; padding: 15px; background: var(--card); border-radius: 12px; border: 1px solid var(--border); display: inline-block; }
+        
+        .controls { display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; }
+        .controls select { padding: 10px 15px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 1rem; }
+        .btn-order {
+            background: var(--green); color: white; border: none;
+            padding: 12px 30px; border-radius: 8px; font-size: 1.1rem;
+            font-weight: bold; cursor: pointer;
+        }
+
+        .product-card {
+            background: var(--card); border-radius: 16px; padding: 25px;
+            margin-bottom: 20px; border: 1px solid var(--border);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .product-card h3 { color: var(--gold); font-size: 1.3rem; margin-bottom: 10px; }
+        .product-desc { color: var(--muted); font-size: 0.95rem; margin-bottom: 15px; }
+        .product-price { font-size: 1.2rem; font-weight: bold; color: var(--green); margin-bottom: 20px; }
+        
+        .btn-bankak {
+            background: var(--blue); color: white; border: none;
+            padding: 14px; border-radius: 8px; font-size: 1.1rem;
+            font-weight: bold; cursor: pointer; width: 100%;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .btn-bankak:hover { background: var(--blue-dark); }
+
+        .checkout-modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center;
+            padding: 20px;
+        }
+        .modal-content {
+            background: var(--surface); width: 100%; max-width: 500px;
+            border-radius: 16px; padding: 25px; border: 1px solid var(--border);
+            max-height: 90vh; overflow-y: auto;
+        }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .modal-header h3 { color: var(--gold); font-size: 1.3rem; }
+        .close-btn { background: none; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }
+
+        .form-group { margin-bottom: 15px; text-align: right; }
+        .form-group label { display: block; margin-bottom: 5px; color: var(--text); font-weight: bold; }
+        .form-group input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+
+        .confirm-box { background: var(--card-2); padding: 15px; border-radius: 8px; margin: 20px 0; text-align: center; display: none; }
+        .confirm-box p { margin-bottom: 10px; color: var(--gold); font-weight: bold; }
+
+        .btn-confirm {
+            background: var(--gold); color: var(--bg); border: none;
+            padding: 12px; border-radius: 8px; width: 100%;
+            font-size: 1.1rem; font-weight: bold; cursor: pointer; margin-bottom: 10px;
+        }
+        .btn-email {
+            background: var(--green); color: white; border: none;
+            padding: 12px; border-radius: 8px; width: 100%;
+            font-size: 1.1rem; font-weight: bold; cursor: pointer; margin-bottom: 10px;
+        }
+        .btn-copy {
+            background: var(--card); color: var(--text); border: 1px solid var(--border);
+            padding: 12px; border-radius: 8px; width: 100%;
+            font-size: 1.1rem; font-weight: bold; cursor: pointer;
+        }
+
+        .order-history { background: var(--card); border-radius: 16px; padding: 25px; margin-top: 30px; border: 1px solid var(--border); }
+        .order-history h3 { color: var(--gold); margin-bottom: 15px; text-align: center; }
+        .order-item { border-bottom: 1px solid var(--border); padding: 10px 0; color: var(--muted); font-size: 0.9rem; display: flex; justify-content: space-between; }
+        .order-item span { color: var(--text); font-weight: bold; }
+        .btn-reset { background: var(--red); color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; margin-top: 15px; display: block; width: 100%; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>متجر ميزان بهاء العالمي<br><span style="color:white; font-size:1.2rem;">Mizan Baha Global Store</span></h1>
+        <div class="founder">
+            <p style="color: var(--gold); font-weight: bold;">Founder: Dr. Baha Eldien Ali Zayed</p>
+            <p>المؤسس: د. بهاء الدين علي زايد</p>
+        </div>
+    </div>
+
+    <div class="controls">
+        <select id="language-select" onchange="changeLanguage(this.value)">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+        </select>
+        <select id="currency-select">
+            <option value="USD">USD ($)</option>
+            <option value="SAR">SAR (ر.س)</option>
+        </select>
+        <button class="btn-order" onclick="scrollToStore()">Order | إتمام الطلب</button>
+    </div>
+
+    <div id="store-products">
+        <div class="product-card">
+            <h3>Portable Solar Power Station<br>محطات الطاقة الشمسية المحمولة</h3>
+            <p class="product-desc">High-efficiency portable power unit for travel, daily use, and emergencies.<br>وحدة طاقة محمولة عالية الكفاءة للرحلات والاستخدام اليومي والطوارئ.</p>
+            <div class="product-price">$450.00</div>
+            <button class="btn-bankak" onclick="openCheckout('Portable Solar Power Station', 450.00)">Pay via Bankak | إتمام الطلب عبر بنكك</button>
+        </div>
+
+        <div class="product-card">
+            <h3>DriveSync™ Smart Car Display<br>شاشة سيارة ذكية DriveSync™</h3>
+            <p class="product-desc">Smart in-car display system for smooth navigation and daily connectivity.<br>نظام عرض ذكي للسيارة للملاحة والاتصال اليومي بسهولة.</p>
+            <div class="product-price">$120.00</div>
+            <button class="btn-bankak" onclick="openCheckout('DriveSync Smart Car Display', 120.00)">Pay via Bankak | إتمام الطلب عبر بنكك</button>
+        </div>
+
+        <div class="product-card">
+            <h3>Smart Watch Ultra<br>ساعة ذكية الترا</h3>
+            <p class="product-desc">Wide display and daily tracking features in a practical, durable design.<br>شاشة واسعة ومزايا متابعة يومية بتصميم عملي ومتين.</p>
+            <div class="product-price">$65.00</div>
+            <button class="btn-bankak" onclick="openCheckout('Smart Watch Ultra', 65.00)">Pay via Bankak | إتمام الطلب عبر بنكك</button>
+        </div>
+
+        <div class="product-card">
+            <h3>Complete Setup Bundle<br>باقة تجهيز متكاملة</h3>
+            <p class="product-desc">Tailored option for bulk orders or specialized setups.<br>اختيار مخصص لطلبات الجملة أو التجهيزات الخاصة.</p>
+            <div class="product-price">$290.00</div>
+            <button class="btn-bankak" onclick="openCheckout('Complete Setup Bundle', 290.00)">Pay via Bankak | إتمام الطلب عبر بنكك</button>
+        </div>
+    </div>
+
+    <div class="order-history">
+        <h3>سجل الطلبات | Order History</h3>
+        <div id="order-list">لا توجد طلبات مسجلة حالياً | No orders recorded yet.</div>
+        <button class="btn-reset" onclick="resetOrders()">إعادة ضبط | Reset</button>
+    </div>
+</div>
+
+<div class="checkout-modal" id="checkout-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modal-title">إتمام الطلب | Complete Order</h3>
+            <button class="close-btn" onclick="closeCheckout()">&times;</button>
+        </div>
+        <div id="modal-product-info" style="text-align:center; margin-bottom:20px; color:var(--gold); font-weight:bold;"></div>
+        
+        <div class="form-group">
+            <label>Customer Name | اسم العميل</label>
+            <input type="text" id="customer-name" placeholder="Full Name | الاسم الكامل">
+        </div>
+        <div class="form-group">
+            <label>Phone or Email | الهاتف أو البريد</label>
+            <input type="text" id="customer-contact" placeholder="Phone or Email | رقم الهاتف أو الإيميل">
+        </div>
+        <div class="form-group">
+            <label>Bankak Reference | مرجع إشعار بنكك</label>
+            <input type="text" id="bankak-ref" placeholder="Bankak Reference | رقم مرجع التحويل">
+        </div>
+
+        <div class="confirm-box" id="confirm-box">
+            <p>Account Number | رقم الحساب:</p>
+            <h2 style="color: var(--green); font-size: 1.8rem; margin: 10px 0;">6283870</h2>
+            <p>Beneficiary: Baha Eldein Ali Zayed</p>
+        </div>
+
+        <button class="btn-confirm" onclick="showAccount()">Confirm & Show Account | تأكيد وإظهار الحساب</button>
+        <button class="btn-email" onclick="sendEmail()">Save & Send via Email | حفظ وإرسال بالإيميل</button>
+        <button class="btn-copy" onclick="copySummary()">Copy Summary | نسخ ملخص الطلب</button>
+    </div>
+</div>
+
+<script>
+    let currentProduct = { name: '', price: 0 };
+    let orders = JSON.parse(localStorage.getItem('mizan_orders')) || [];
+
+    function scrollToStore() {
+        document.getElementById('store-products').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openCheckout(name, price) {
+        currentProduct = { name, price };
+        document.getElementById('modal-product-info').innerHTML = `${name} - $${price.toFixed(2)}`;
+        document.getElementById('checkout-modal').style.display = 'flex';
+        document.getElementById('confirm-box').style.display = 'none';
+    }
+
+    function closeCheckout() {
+        document.getElementById('checkout-modal').style.display = 'none';
+    }
+
+    function showAccount() {
+        document.getElementById('confirm-box').style.display = 'block';
+    }
+
+    function sendEmail() {
+        const name = document.getElementById('customer-name').value;
+        const contact = document.getElementById('customer-contact').value;
+        const ref = document.getElementById('bankak-ref').value;
+
+        if (!name || !contact || !ref) {
+            alert('يرجى ملء جميع الحقول | Please fill all fields');
+            return;
+        }
+
+        const email = "drbahaali709@gmail.com";
+        const subject = `New Order: ${currentProduct.name}`;
+        const body = `Order Details:\nProduct: ${currentProduct.name}\nPrice: $${currentProduct.price}\n\nCustomer Name: ${name}\nContact: ${contact}\nBankak Reference: ${ref}`;
+        
+        window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        
+        saveOrder(name, ref);
+    }
+
+    function copySummary() {
+        const name = document.getElementById('customer-name').value;
+        const contact = document.getElementById('customer-contact').value;
+        const ref = document.getElementById('bankak-ref').value;
+
+        if (!name || !contact || !ref) {
+            alert('يرجى ملء جميع الحقول | Please fill all fields');
+            return;
+        }
+
+        const summary = `Product: ${currentProduct.name}\nPrice: $${currentProduct.price}\nCustomer: ${name}\nContact: ${contact}\nBankak Ref: ${ref}`;
+        navigator.clipboard.writeText(summary).then(() => {
+            alert('تم نسخ الملخص | Summary Copied');
+            saveOrder(name, ref);
+        });
+    }
+
+    function saveOrder(name, ref) {
+        const order = {
+            product: currentProduct.name,
+            price: currentProduct.price,
+            customer: name,
+            reference: ref,
+            date: new Date().toLocaleString()
+        };
+        orders.unshift(order);
+        localStorage.setItem('mizan_orders', JSON.stringify(orders));
+        renderOrders();
+        closeCheckout();
+    }
+
+    function renderOrders() {
+        const list = document.getElementById('order-list');
+        if (orders.length === 0) {
+            list.innerHTML = 'لا توجد طلبات مسجلة حالياً | No orders recorded yet.';
+            return;
+        }
+        list.innerHTML = orders.map(o => `
+            <div class="order-item">
+                <div>
+                    <span>${o.product}</span><br>
+                    ${o.customer} | ${o.reference}
+                </div>
+                <div>$${o.price.toFixed(2)}</div>
+            </div>
+        `).join('');
+    }
+
+    function resetOrders() {
+        if (confirm('هل تريد مسح السجل؟ | Reset history?')) {
+            orders = [];
+            localStorage.setItem('mizan_orders', JSON.stringify(orders));
+            renderOrders();
+        }
+    }
+
+    function changeLanguage(lang) {
+        alert(lang === 'ar' ? 'تم اختيار اللغة العربية' : 'English selected');
+    }
+
+    renderOrders();
+</script>
+</body>
+</html>
