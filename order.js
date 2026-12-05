@@ -16,24 +16,26 @@ async function saveAndSendEmail() {
   show("جارٍ إرسال الطلب... | Sending order...");
 
   try {
-    const res = await fetch("https://formsubmit.co/ajax/" + MERCHANT_EMAIL, {
+    const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
-        _subject: `Mizan Baha Global Store Order ${orderId} - ${appState.name}`,
-        order: orderId,
-        details: summary
+        access_key: "a26be951-f221-47ae-a43d-b1eaeee52626",
+        subject: `طلب جديد ${orderId} - ${appState.name}`,
+        from_name: "Mizan Baha Global Store",
+        name: appState.name,
+        message: `${orderId}\n${summary}`
       })
     });
     const data = await res.json();
-    if (!res.ok || String(data.success) !== "true") throw new Error("not sent");
+    if (!res.ok || String(data.success) !== "true") throw new Error(data.message || res.status);
 
     appState.orders.unshift({ id: orderId, time: new Date().toLocaleString(), text: summary });
     persistState();
     renderHistory();
     show(`تم إرسال طلبك ✅ رقم الطلب: ${orderId} | Order sent\n${summary}`);
   } catch (e) {
-    show("لم يُرسل الطلب. تأكد من الإنترنت وحاول مرة أخرى. | Order not sent. Check your internet and try again.");
+    show("لم يُرسل الطلب. تأكد من الإنترنت وحاول مرة أخرى. | Order not sent. Check your internet and try again.\n(" + e.message + ")");
   } finally {
     sendingOrder = false;
   }
