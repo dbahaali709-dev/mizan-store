@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d2444" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230d2444%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2740%27 font-weight=%27900%27 text-anchor=%27middle%27 fill=%27%23fbbf24%27 font-family=%27Arial%27%3EM%3C/text%3E%3C/svg%3E" />
+  <title>ميزان - المحاسب الذكي للمغترب في العالم</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #061224; color: #fff; min-height: 100vh; padding-bottom: 86px; }
+    .app { max-width: 460px; margin: 0 auto; padding: 12px; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #0d2444; padding: 11px 12px; border-radius: 14px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+    .brand { min-width: 0; flex: 1; }
+    .title { font-size: 13px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sub { font-size: 10px; color: #fbbf24; margin-top: 2px; white-space: nowrap; }
+    .h-controls { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+    select, input { background: #163663; color: #fff; border: 1px solid rgba(255,255,255,0.18); border-radius: 9px; padding: 7px 8px; font-size: 12px; outline: none; }
+    input[type="number"] { direction: ltr; text-align: start; }
+    button { cursor: pointer; border: none; border-radius: 10px; font-weight: 700; white-space: nowrap; touch-action: manipulation; }
+    .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #061224; padding: 8px 11px; font-size: 12px; flex-shrink: 0; }
+    .btn-dark { background: #1b3f73; color: #fff; padding: 8px 11px; font-size: 12px; flex-shrink: 0; }
+    .btn-sm { background: rgba(255,255,255,0.1); color: #fbbf24; padding: 6px 10px; font-size: 11px; border: 1px solid rgba(255,255,255,0.15); }
+    .card { background: #0d2444; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .bal { font-size: 26px; font-weight: 900; margin: 8px 0 12px; direction: ltr; text-align: start; color: #38bdf8; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .box { background: rgba(255,255,255,0.05); padding: 10px; border-radius: 11px; }
+    .box-lbl { font-size: 11px; color: #94a3b8; }
+    .box-val { font-size: 14px; font-weight: 800; margin-top: 4px; direction: ltr; text-align: start; }
+    .goal-box { margin-top: 10px; background: rgba(255,255,255,0.04); padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); }
+    .goal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; margin-bottom: 6px; }
+    .goal-txt { direction: ltr; font-weight: 700; color: #e2e8f0; }
+    .bar-wrap { width: 100%; height: 8px; background: rgba(255,255,255,0.12); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #f59e0b); transition: width 0.3s ease; }
+    .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .tile { padding: 13px; color: #fff; text-align: start; min-height: 92px; font-size: 13px; white-space: normal; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; border-radius: 14px; }
+    .tile-ico { width: 32px; height: 32px; border-radius: 9px; background: rgba(255,255,255,0.22); display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
+    .g { background: linear-gradient(135deg, #16a34a, #15803d); }
+    .b { background: linear-gradient(135deg, #0284c7, #0369a1); }
+    .o { background: linear-gradient(135deg, #ea580c, #c2410c); }
+    .p { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+    .sec { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 12px; }
+    .row:last-child { border-bottom: none; }
+    .pos { color: #4ade80; font-weight: 800; direction: ltr; }
+    .neg { color: #f87171; font-weight: 800; direction: ltr; }
+    .del { background: #7f1d1d; color: #fecaca; padding: 4px 8px; font-size: 11px; border-radius: 6px; }
+    .divider { height: 1px; background: rgba(255,255,255,0.1); margin: 14px 0; }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; max-width: 460px; margin: 0 auto; background: #091b36; border-top: 1px solid rgba(255,255,255,0.14); display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px; gap: 4px; z-index: 50; }
+    .nbtn { background: transparent; color: #94a3b8; padding: 8px 4px; font-size: 11px; border-radius: 8px; }
+    .nbtn.active { background: #1e4278; color: #fff; font-weight: 800; }
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 99; }
+    .modal.show { display: flex; }
+    .mcard { width: 100%; max-width: 420px; background: #0d2444; border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; padding: 16px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 11px; color: #cbd5e1; margin-bottom: 4px; }
+    .field input, .field select { width: 100%; }
+    .hint { font-size: 11px; color: #cbd5e1; line-height: 1.6; background: rgba(255,255,255,0.05); padding: 10px; border-radius: 10px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.08); }
+    .hide { display: none; }
+
+    /* ===== Global polish (added) ===== */
+    body { background: radial-gradient(1200px 500px at 50% -120px, #14376a 0%, #061224 60%) fixed; -webkit-tap-highlight-color: transparent; }
+    .app { padding-bottom: 8px; }
+    .top { background: linear-gradient(135deg, #0f2b55, #0a1c3a); border: 1px solid rgba(251,191,36,0.28); position: sticky; top: 8px; z-index: 40; backdrop-filter: blur(8px); }
+    .title { font-size: 14px; letter-spacing: .2px; }
+    #langSel { max-width: 112px; }
+    .card { background: linear-gradient(160deg, #0f2a52, #0b2040); box-shadow: 0 6px 22px rgba(0,0,0,.28); animation: rise .35s ease both; }
+    .bal { font-size: 32px; background: linear-gradient(90deg, #38bdf8, #a5f3fc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .tile { box-shadow: 0 6px 16px rgba(0,0,0,.3); transition: transform .12s ease; }
+    .tile:active, .btn-gold:active, .btn-dark:active { transform: scale(.96); }
+    .tile-ico { font-size: 18px; width: 36px; height: 36px; }
+    .nav { padding-bottom: calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px rgba(0,0,0,.35); border-radius: 16px 16px 0 0; }
+    .nbtn.active { background: linear-gradient(135deg,#1e4278,#2a5aa0); }
+    .tx { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .tx:last-child { border-bottom: none; }
+    .tx-ico { width: 38px; height: 38px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; background: rgba(255,255,255,.1); }
+    .tx-m { flex: 1; min-width: 0; }
+    .tx-m b { display: block; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tx-m small, .tx-r small { color: #94a3b8; font-size: 10px; }
+    .tx-r { text-align: end; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .tx-r .pos, .tx-r .neg { font-size: 13px; }
+    .del { margin-top: 2px; }
+    .bar-row { margin: 10px 0; font-size: 11px; color: #cbd5e1; }
+    .bar-row .lbl { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .bar-row .lbl span:last-child { direction: ltr; font-weight: 700; }
+    .bar { height: 9px; border-radius: 99px; background: rgba(255,255,255,.1); overflow: hidden; }
+    .bar > i { display: block; height: 100%; border-radius: 99px; width: 0; transition: width .4s ease; }
+    .mcard { animation: rise .2s ease both; }
+    input:focus, select:focus { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251,191,36,.25); }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+  </style>
+</head>
+<body>
+  <div class="app" id="appRoot" dir="rtl">
+    <div class="top">
+      <div class="brand">
+        <div class="title" id="uiTitle">ميزان للمغترب في العالم</div>
+        <div class="sub">● <span id="uiSub">المحاسب الذكي الأوفلاين</span></div>
+      </div>
+      <div class="h-controls">
+        <select id="langSel" onchange="mizanChangeLang(this.value)" oninput="mizanChangeLang(this.value)">
+          <option value="ar">العربية (AR)</option>
+          <option value="en">English (EN)</option>
+          <option value="fr">Français (FR)</option>
+          <option value="es">Español (ES)</option>
+          <option value="zh">中文 (ZH)</option>
+          <option value="he">עברית (HE)</option>
+          <option value="it">Italiano (IT)</option>
+          <option value="sw">Kiswahili (SW)</option>
+          <option value="de">Deutsch (DE)</option>
+          <option value="tr">Türkçe (TR)</option>
+          <option value="ru">Русский (RU)</option>
+          <option value="ja">日本語 (JA)</option>
+          <option value="ko">한국어 (KO)</option>
+          <option value="hi">हिन्दी (HI)</option>
+          <option value="ur">اردو (UR)</option>
+          <option value="pt">Português (PT)</option>
+          <option value="id">Bahasa Indonesia (ID)</option>
+          <option value="fa">فارسی (FA)</option>
+          <option value="bn">বাংলা (BN)</option>
+          <option value="nl">Nederlands (NL)</option>
+          <option value="pl">Polski (PL)</option>
+          <option value="vi">Tiếng Việt (VI)</option>
+          <option value="th">ไทย (TH)</option>
+          <option value="ms">Bahasa Melayu (MS)</option>
+        </select>
+        <button type="button" class="btn-gold" onclick="mizanOpenTx('income')" id="btnTopAdd">+ دخل</button>
+      </div>
+    </div>
+
+    <div id="view-home">
+      <div class="card">
+        <div class="sec">
+          <span style="font-size:12px; color:#94a3b8;" id="uiSummary">الملخص المحاسبي الشهري</span>
+          <select id="currSel" onchange="mizanChangeCurr(this.value)">
+            <option value="SAR">SAR</option>
+            <option value="USD">USD</option>
+            <option value="AED">AED</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+            <option value="CAD">CAD</option>
+            <option value="QAR">QAR</option>
+            <option value="KWD">KWD</option>
+            <option value="EGP">EGP</option>
+            <option value="SDG">SDG</option>
+          </select>
+        </div>
+        <div class="bal" id="valBal">0.00 SAR</div>
+        <div class="grid2">
+          <div class="box">
+            <div class="box-lbl" id="uiRem">تحويلات الأسرة</div>
+            <div class="box-val" style="color:#38bdf8;" id="valRem">0.00 SAR</div>
+          </div>
+          <div class="box">
+            <div class="box-lbl" id="uiSav">رصيد الادخار</div>
+            <div class="box-val" style="color:#4ade80;" id="valSav">0.00 SAR</div>
+          </div>
+        </div>
+
+        <div class="goal-box">
+          <div class="goal-top">
+            <span id="txtGoalLbl">هدف الادخار</span>
+            <button type="button" class="btn-sm" onclick="mizanOpenGoal()">🎯 <span id="txtEditGoal">تعديل الهدف</span></button>
+          </div>
+          <div class="goal-top">
+            <span class="goal-txt" id="txtGoalProgress">0.00 / 10000.00 SAR</span>
+            <span style="color:#fbbf24; font-weight:800;" id="txtGoalPct">0%</span>
+          </div>
+          <div class="bar-wrap"><div class="bar-fill" id="goalBar"></div></div>
+        </div>
+      </div>
+
+      <div class="tiles">
+        <button type="button" class="tile g" onclick="mizanOpenTx('expense')">
+          <span class="tile-ico">🛒</span>
+          <span id="txtExpense">تسجيل المصروفات الشخصية</span>
+        </button>
+        <button type="button" class="tile b" onclick="mizanOpenTx('remittance')">
+          <span class="tile-ico">💸</span>
+          <span id="txtRemittance">إرسال حوالة عائلية</span>
+        </button>
+        <button type="button" class="tile o" onclick="mizanOpenTx('obligation')">
+          <span class="tile-ico">📅</span>
+          <span id="txtObligation">إدارة الالتزامات</span>
+        </button>
+        <button type="button" class="tile p" onclick="mizanOpenTx('saving')">
+          <span class="tile-ico">🐷</span>
+          <span id="txtSaving">حساب الادخار</span>
+        </button>
+      </div>
+
+      <div class="sec">
+        <strong style="font-size:13px;" id="uiRecent">آخر المعاملات</strong>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-dark" onclick="mizanOpenConv()">💱 <span id="txtConvBtn">تحويل عملة</span></button>
+          <button type="button" class="btn-gold" onclick="mizanOpenTx('income')" id="btnSecAdd">+ دخل</button>
+        </div>
+      </div>
+
+      <div class="card" id="txList"><div style="text-align:center; color:#94a3b8; font-size:12px;">لا توجد معاملات بعد.</div></div>
+    </div>
+
+    <div class="card hide" id="view-accounts">
+      <div style="font-size:14px; font-weight:800; margin-bottom:8px;" id="txtAccTitle">الحسابات ومحرك العملات</div>
+      <div class="row"><span id="txtIncRow">إجمالي الدخل</span><span class="pos" id="accInc">0.00</span></div>
+      <div class="row"><span id="txtExpRow">المصروفات الشخصية</span><span class="neg" id="accExp">0.00</span></div>
+      <div class="row"><span id="txtObsRow">الالتزامات</span><span class="neg" id="accObs">0.00</span></div>
+      <div class="row"><span id="txtRemRow">تحويلات الأسرة</span><span class="neg" id="accRem">0.00</span></div>
+      <div class="row"><span id="txtSavRow">الادخار</span><span class="pos" id="accSav">0.00</span></div>
+
+      <div class="divider"></div>
+      <div style="font-size:13px; font-weight:800; color:#fbbf24; margin-bottom:8px;" id="txtRateTitle">تعديل أسعار الصرف (مقابل 1 USD)</div>
+      <div class="grid2">
+        <div class="field">
+          <label id="txtRateCurrLbl">العملة</label>
+          <select id="rateCurr" onchange="mizanSyncRate()">
+            <option value="SAR">SAR</option>
+            <option value="USD">USD</option>
+            <option value="AED">AED</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+            <option value="CAD">CAD</option>
+            <option value="QAR">QAR</option>
+            <option value="KWD">KWD</option>
+            <option value="EGP">EGP</option>
+            <option value="SDG">SDG</option>
+          </select>
+        </div>
+        <div class="field">
+          <label id="txtRateValLbl">السعر مقابل 1 USD</label>
+          <input type="number" step="0.0001" min="0.0001" id="rateVal" value="3.75" />
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <button type="button" class="btn-gold" style="flex:1;" onclick="mizanSaveRate()" id="btnSaveRate">حفظ سعر الصرف</button>
+        <button type="button" class="btn-dark" onclick="mizanResetRates()" id="btnResetRates">الافتراضي</button>
+      </div>
+
+      <div class="divider"></div>
+      <div class="field"><label id="txtConvAmtLbl">المبلغ للتحويل</label><input type="number" step="0.01" id="cAmt" value="100" oninput="mizanDrawConv('c')" /></div>
+      <div class="grid2">
+        <div class="field"><label id="txtFromLbl">من</label><select id="cFrom" onchange="mizanDrawConv('c')"><option value="SAR">SAR</option><option value="USD">USD</option><option value="AED">AED</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="CAD">CAD</option><option value="QAR">QAR</option><option value="KWD">KWD</option><option value="EGP">EGP</option><option value="SDG">SDG</option></select></div>
+        <div class="field"><label id="txtToLbl">إلى</label><select id="cTo" onchange="mizanDrawConv('c')"><option value="USD">USD</option><option value="SAR">SAR</option><option value="AED">AED</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="CAD">CAD</option><option value="QAR">QAR</option><option value="KWD">KWD</option><option value="EGP">EGP</option><option value="SDG">SDG</option></select></div>
+      </div>
+      <div style="background:#163663; padding:10px; border-radius:10px; text-align:center; font-weight:800; direction:ltr;" id="cOut">0.00</div>
+    </div>
+
+    <div class="card hide" id="view-reports">
+      <div style="font-size:14px; font-weight:800; margin-bottom:8px;" id="txtRepTitle">التقارير والنسب المحاسبية</div>
+      <div class="row"><span id="txtRemRatioLbl">نسبة التحويلات إلى الدخل</span><strong id="rRem">0%</strong></div>
+      <div class="row"><span id="txtSavRatioLbl">نسبة الادخار إلى الدخل</span><strong id="rSav">0%</strong></div>
+      <div class="row"><span id="txtGoalRatioLbl">نسبة تحقيق هدف الادخار</span><strong id="rGoal">0%</strong></div>
+      <div class="row"><span id="txtTxCountLbl">عدد المعاملات الكلي</span><strong id="rCnt">0</strong></div>
+    </div>
+
+    <div class="card hide" id="view-remittances">
+      <div style="font-size:14px; font-weight:800; margin-bottom:8px;" id="txtRemOblTitle">سجل التحويلات والالتزامات</div>
+      <div id="remOblList"><div style="text-align:center; color:#94a3b8; font-size:12px;">لا توجد سجلات.</div></div>
+    </div>
+
+    <div class="card hide" id="view-settings">
+      <div style="font-size:14px; font-weight:800; margin-bottom:10px;" id="txtSetTitle">الإعدادات والنسخ الاحتياطي</div>
+      <div class="card" style="margin-bottom:12px"><div id="aboutHead" style="font-size:14px;font-weight:800;color:#fbbf24;margin-bottom:8px"></div><div id="aboutBox" style="font-size:12px;line-height:1.9;color:#e2e8f0;white-space:pre-line"></div></div>
+      <div class="hint" id="txtPwaHint">لتثبيت التطبيق على الشاشة الرئيسية: افتح قائمة المتصفح (⋮) واختر (إضافة إلى الشاشة الرئيسية).</div>
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <button type="button" class="btn-gold" style="flex:1;" onclick="mizanExport()" id="btnExport">📤 تصدير نسخة</button>
+        <button type="button" class="btn-dark" style="flex:1;" onclick="mizanImport()" id="btnImport">📥 استعادة نسخة</button>
+      </div>
+      <button type="button" class="btn-dark" style="width:100%; background:#7f1d1d;" onclick="mizanResetData()" id="btnReset">مسح جميع البيانات</button>
+    </div>
+
+    <div class="nav">
+      <button type="button" class="nbtn active" onclick="mizanTab('home')" id="nav-home">الرئيسية</button>
+      <button type="button" class="nbtn" onclick="mizanTab('accounts')" id="nav-accounts">الحسابات</button>
+      <button type="button" class="nbtn" onclick="mizanTab('reports')" id="nav-reports">التقارير</button>
+      <button type="button" class="nbtn" onclick="mizanTab('remittances')" id="nav-remittances">التحويلات</button>
+      <button type="button" class="nbtn" onclick="mizanTab('settings')" id="nav-settings">الإعدادات</button>
+    </div>
+  </div>
+
+  <div class="modal" id="txModal">
+    <div class="mcard">
+      <div style="font-size:14px; font-weight:800; color:#fbbf24; margin-bottom:10px;" id="mHead">إضافة معاملة</div>
+      <form onsubmit="mizanSubmitTx(event)">
+        <input type="hidden" id="mType" value="income" />
+        <div class="field"><label id="txtDescLbl">البيان</label><input type="text" id="mDesc" required /></div>
+        <div class="field"><label id="txtAmtLbl">المبلغ</label><input type="number" step="0.01" min="0.01" id="mAmt" required /></div>
+        <div class="field"><label id="txtCurrLbl">العملة</label><select id="mCurr"><option value="SAR">SAR</option><option value="USD">USD</option><option value="AED">AED</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="CAD">CAD</option><option value="QAR">QAR</option><option value="KWD">KWD</option><option value="EGP">EGP</option><option value="SDG">SDG</option></select></div>
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <button type="submit" class="btn-gold" style="flex:1;" id="txtSaveBtn">حفظ</button>
+          <button type="button" class="btn-dark" onclick="mizanCloseModal('txModal')" id="btnCloseTx">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="goalModal">
+    <div class="mcard">
+      <div style="font-size:14px; font-weight:800; color:#fbbf24; margin-bottom:10px;" id="txtGoalModalTitle">تحديد هدف الادخار</div>
+      <form onsubmit="mizanSubmitGoal(event)">
+        <div class="field"><label id="txtGoalInputLbl">قيمة الهدف</label><input type="number" step="0.01" min="1" id="gAmt" required /></div>
+        <div class="field"><label id="txtGoalCurrLbl">عملة الهدف</label><select id="gCurr"><option value="SAR">SAR</option><option value="USD">USD</option><option value="AED">AED</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="CAD">CAD</option><option value="QAR">QAR</option><option value="KWD">KWD</option><option value="EGP">EGP</option><option value="SDG">SDG</option></select></div>
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <button type="submit" class="btn-gold" style="flex:1;" id="txtSaveGoalBtn">حفظ الهدف</button>
+          <button type="button" class="btn-dark" onclick="mizanCloseModal('goalModal')" id="btnCloseGoal">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="convModal">
+    <div class="mcard">
+      <div style="font-size:14px; font-weight:800; color:#fbbf24; margin-bottom:10px;" id="txtConvModalTitle">محول العملات السريع</div>
+      <div class="field"><label id="txtQamtLbl">المبلغ</label><input type="number" step="0.01" id="qAmt" value="100" oninput="mizanDrawConv('q')" /></div>
+      <div class="grid2">
+        <div class="field"><label id="txtQfromLbl">من</label><select id="qFrom" onchange="mizanDrawConv('q')"><option value="SAR">SAR</option><option value="USD">USD</option><option value="AED">AED</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="CAD">CAD</option><option value="QAR">QAR</option><option value="KWD">KWD</option><option value="EGP">EGP</option><option value="SDG">SDG</option></select></div>
+        <div class="field"><label id="txtQtoLbl">إلى</label><select id="qTo" onchange="mizanDrawConv('q')"><option value="USD">USD</option><option value="SAR">SAR</option><option value="AED">AED</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="CAD">CAD</option><option value="QAR">QAR</option><option value="KWD">KWD</option><option value="EGP">EGP</option><option value="SDG">SDG</option></select></div>
+      </div>
+      <div style="background:#163663; padding:10px; border-radius:10px; text-align:center; font-weight:800; direction:ltr;" id="qOut">0.00</div>
+      <button type="button" class="btn-dark" style="width:100%; margin-top:12px;" onclick="mizanCloseModal('convModal')" id="btnCloseConv">إغلاق</button>
+    </div>
+  </div>
+  <script>
+(function () {
+  "use strict";
+  var KEY = "mizan_app_v2";
+  var RATES_DEF = { USD: 1, SAR: 3.75, AED: 3.6725, EUR: 0.92, GBP: 0.79, CAD: 1.38, QAR: 3.64, KWD: 0.3075, EGP: 49.5, SDG: 601 };
+  var RTL = { ar: 1, he: 1, ur: 1, fa: 1 };
+  var LANGS = {
+      ar: {
+        dir: "rtl", title: "ميزان للمغترب في العالم", sub: "المحاسب الذكي الأوفلاين", add: "+ دخل",
+        sum: "الملخص المحاسبي الشهري", rem: "تحويلات الأسرة", sav: "رصيد الادخار", rec: "آخر المعاملات",
+        goalLbl: "هدف الادخار", editGoal: "تعديل الهدف", goalModalTitle: "تحديد هدف الادخار", goalInputLbl: "قيمة الهدف", goalCurrLbl: "عملة الهدف", saveGoal: "حفظ الهدف",
+        rateTitle: "تعديل أسعار الصرف (مقابل 1 USD)", rateCurrLbl: "العملة", rateValLbl: "السعر مقابل 1 USD", saveRate: "حفظ سعر الصرف", resetRates: "الافتراضي",
+        goalRatioLbl: "نسبة تحقيق هدف الادخار",
+        exp: "تسجيل المصروفات الشخصية", remBtn: "إرسال حوالة عائلية", obsBtn: "إدارة الالتزامات", savBtn: "حساب الادخار",
+        convBtn: "تحويل عملة", empty: "لا توجد معاملات بعد.", emptyRem: "لا توجد سجلات.",
+        nHome: "الرئيسية", nAcc: "الحسابات", nRep: "التقارير", nRem: "التحويلات", nSet: "الإعدادات",
+        accTitle: "الحسابات ومحرك العملات", incRow: "إجمالي الدخل", expRow: "المصروفات الشخصية", obsRow: "الالتزامات", remRow: "تحويلات الأسرة", savRow: "الادخار",
+        convAmtLbl: "المبلغ للتحويل", fromLbl: "من", toLbl: "إلى", convModalTitle: "محول العملات السريع",
+        repTitle: "التقارير والنسب المحاسبية", remRatioLbl: "نسبة التحويلات إلى الدخل", savRatioLbl: "نسبة الادخار إلى الدخل", txCountLbl: "عدد المعاملات الكلي",
+        remOblTitle: "سجل التحويلات والالتزامات", setTitle: "الإعدادات والنسخ الاحتياطي", exportBtn: "📤 تصدير نسخة", importBtn: "📥 استعادة نسخة", reset: "مسح جميع البيانات",
+        pwaHint: "لتثبيت التطبيق على الشاشة الرئيسية: افتح قائمة المتصفح (⋮) واختر (إضافة إلى الشاشة الرئيسية).",
+        descLbl: "البيان", amtLbl: "المبلغ", currLbl: "العملة", save: "حفظ", cancel: "إلغاء", close: "إغلاق"
+      },
+      en: {
+        dir: "ltr", title: "Mizan Global Accountant", sub: "Smart Offline Accountant", add: "+ Income",
+        sum: "Monthly Summary", rem: "Family Transfers", sav: "Savings Balance", rec: "Recent Transactions",
+        goalLbl: "Savings Goal", editGoal: "Edit Goal", goalModalTitle: "Set Savings Goal", goalInputLbl: "Goal Amount", goalCurrLbl: "Goal Currency", saveGoal: "Save Goal",
+        rateTitle: "Exchange Rates (per 1 USD)", rateCurrLbl: "Currency", rateValLbl: "Rate per 1 USD", saveRate: "Save Rate", resetRates: "Default",
+        goalRatioLbl: "Savings Goal Progress",
+        exp: "Log Personal Expenses", remBtn: "Send Family Transfer", obsBtn: "Manage Obligations", savBtn: "Savings Account",
+        convBtn: "Convert", empty: "No transactions yet.", emptyRem: "No records found.",
+        nHome: "Home", nAcc: "Accounts", nRep: "Reports", nRem: "Transfers", nSet: "Settings",
+        accTitle: "Accounts & Currency Engine", incRow: "Total Income", expRow: "Personal Expenses", obsRow: "Obligations", remRow: "Family Transfers", savRow: "Savings",
+        convAmtLbl: "Amount to Convert", fromLbl: "From", toLbl: "To", convModalTitle: "Currency Converter",
+        repTitle: "Reports & Ratios", remRatioLbl: "Transfers to Income Ratio", savRatioLbl: "Savings to Income Ratio", txCountLbl: "Total Transactions",
+        remOblTitle: "Transfers & Obligations Log", setTitle: "Settings & Backup", exportBtn: "📤 Export Backup", importBtn: "📥 Import Backup", reset: "Reset All Data",
+        pwaHint: "To install: open browser menu (⋮) and choose Add to Home screen.",
+        descLbl: "Description", amtLbl: "Amount", currLbl: "Currency", save: "Save", cancel: "Cancel", close: "Close"
+      },
+      fr: {
+        dir: "ltr", title: "Mizan Comptable Global", sub: "Comptable Hors Ligne", add: "+ Revenu",
+        sum: "Résumé Mensuel", rem: "Transferts Familiaux", sav: "Épargne", rec: "Transactions Récentes",
+        goalLbl: "Objectif d'Épargne", editGoal: "Modifier", goalModalTitle: "Définir l'Objectif", goalInputLbl: "Montant Cible", goalCurrLbl: "Devise", saveGoal: "Enregistrer",
+        rateTitle: "Taux de Change (pour 1 USD)", rateCurrLbl: "Devise", rateValLbl: "Taux pour 1 USD", saveRate: "Enregistrer", resetRates: "Défaut",
+        goalRatioLbl: "Progression de l'Objectif",
+        exp: "Dépenses Personnelles", remBtn: "Transfert Familial", obsBtn: "Obligations", savBtn: "Compte Épargne",
+        convBtn: "Convertir", empty: "Aucune transaction.", emptyRem: "Aucun enregistrement.",
+        nHome: "Accueil", nAcc: "Comptes", nRep: "Rapports", nRem: "Transferts", nSet: "Paramètres",
+        accTitle: "Comptes & Devises", incRow: "Revenu Total", expRow: "Dépenses Personnelles", obsRow: "Obligations", remRow: "Transferts Familiaux", savRow: "Épargne",
+        convAmtLbl: "Montant", fromLbl: "De", toLbl: "Vers", convModalTitle: "Convertisseur de Devises",
+        repTitle: "Rapports & Ratios", remRatioLbl: "Transferts / Revenus", savRatioLbl: "Épargne / Revenus", txCountLbl: "Nombre de Transactions",
+        remOblTitle: "Journal Transferts & Obligations", setTitle: "Paramètres & Sauvegarde", exportBtn: "📤 Exporter", importBtn: "📥 Importer", reset: "Tout Effacer",
+        pwaHint: "Pour installer : ouvrez le menu du navigateur (⋮) et choisissez Ajouter à l'écran d'accueil.",
+        descLbl: "Libellé", amtLbl: "Montant", currLbl: "Devise", save: "Enregistrer", cancel: "Annuler", close: "Fermer"
+      },
+      es: {
+        dir: "ltr", title: "Mizan Contable Global", sub: "Contador Sin Conexión", add: "+ Ingreso",
+        sum: "Resumen Mensual", rem: "Envíos Familiares", sav: "Ahorros", rec: "Movimientos Recientes",
+        goalLbl: "Meta de Ahorro", editGoal: "Editar Meta", goalModalTitle: "Definir Meta de Ahorro", goalInputLbl: "Monto Objetivo", goalCurrLbl: "Moneda", saveGoal: "Guardar Meta",
+        rateTitle: "Tipos de Cambio (por 1 USD)", rateCurrLbl: "Moneda", rateValLbl: "Tasa por 1 USD", saveRate: "Guardar Tasa", resetRates: "Predeterminado",
+        goalRatioLbl: "Progreso de Meta",
+        exp: "Gastos Personales", remBtn: "Enviar Remesa", obsBtn: "Obligaciones", savBtn: "Cuenta de Ahorro",
+        convBtn: "Convertir", empty: "Sin movimientos.", emptyRem: "Sin registros.",
+        nHome: "Inicio", nAcc: "Cuentas", nRep: "Reportes", nRem: "Envíos", nSet: "Ajustes",
+        accTitle: "Cuentas y Divisas", incRow: "Ingreso Total", expRow: "Gastos Personales", obsRow: "Obligaciones", remRow: "Envíos Familiares", savRow: "Ahorros",
+        convAmtLbl: "Monto", fromLbl: "Desde", toLbl: "Hasta", convModalTitle: "Conversor de Monedas",
+        repTitle: "Reportes y Ratios", remRatioLbl: "Envíos / Ingresos", savRatioLbl: "Ahorro / Ingresos", txCountLbl: "Total Movimientos",
+        remOblTitle: "Historial Envíos y Obligaciones", setTitle: "Ajustes y Respaldo", exportBtn: "📤 Exportar", importBtn: "📥 Importar", reset: "Borrar Todo",
+        pwaHint: "Para instalar: abra el menú del navegador (⋮) y elija Agregar a pantalla principal.",
+        descLbl: "Descripción", amtLbl: "Monto", currLbl: "Moneda", save: "Guardar", cancel: "Cancelar", close: "Cerrar"
+      },
+      zh: {
+        dir: "ltr", title: "米赞全球智能会计", sub: "离线智能记账", add: "+ 收入",
+        sum: "月度财务摘要", rem: "家庭汇款", sav: "储蓄余额", rec: "最近交易",
+        goalLbl: "储蓄目标", editGoal: "修改目标", goalModalTitle: "设置储蓄目标", goalInputLbl: "目标金额", goalCurrLbl: "目标币种", saveGoal: "保存目标",
+        rateTitle: "汇率设置（兑 1 USD）", rateCurrLbl: "币种", rateValLbl: "兑 1 USD 汇率", saveRate: "保存汇率", resetRates: "恢复默认",
+        goalRatioLbl: "储蓄目标达成率",
+        exp: "记录个人开支", remBtn: "发送家庭汇款", obsBtn: "管理账单义务", savBtn: "储蓄账户",
+        convBtn: "汇率换算", empty: "暂无交易记录。", emptyRem: "暂无相关记录。",
+        nHome: "首页", nAcc: "账户", nRep: "报表", nRem: "汇款", nSet: "设置",
+        accTitle: "账户与汇率引擎", incRow: "总收入", expRow: "个人开支", obsRow: "账单义务", remRow: "家庭汇款", savRow: "储蓄余额",
+        convAmtLbl: "换算金额", fromLbl: "从", toLbl: "到", convModalTitle: "快速汇率换算",
+        repTitle: "财务报表与比率", remRatioLbl: "汇款占收入比例", savRatioLbl: "储蓄占收入比例", txCountLbl: "交易总笔数",
+        remOblTitle: "汇款与义务记录", setTitle: "设置与备份", exportBtn: "📤 导出备份", importBtn: "📥 导入备份", reset: "清除所有数据",
+        pwaHint: "添加到桌面：打开浏览器菜单（⋮）并选择“添加到主屏幕”。",
+        descLbl: "说明", amtLbl: "金额", currLbl: "币种", save: "保存", cancel: "取消", close: "关闭"
+      },
+      he: {
+        dir: "rtl", title: "מיזאן - רואה חשבון חכם", sub: "מצב לא מקוון", add: "+ הכנסה",
+        sum: "סיכום חודשי", rem: "העברות למשפחה", sav: "יתרת חיסכון", rec: "פעולות אחרונות",
+        goalLbl: "יעד חיסכון", editGoal: "ערוך יעד", goalModalTitle: "הגדרת יעד חיסכון", goalInputLbl: "סכום יעד", goalCurrLbl: "מטבע", saveGoal: "שמור יעד",
+        rateTitle: "שערי חליפין (מול 1 USD)", rateCurrLbl: "מטבע", rateValLbl: "שער מול 1 USD", saveRate: "שמור שער", resetRates: "ברירת מחדל",
+        goalRatioLbl: "התקדמות ליעד החיסכון",
+        exp: "הוצאות אישיות", remBtn: "העברה למשפחה", obsBtn: "התחייבויות", savBtn: "חשבון חיסכון",
+        convBtn: "המרת מטבע", empty: "אין פעולות עדיין.", emptyRem: "אין רשומות.",
+        nHome: "ראשי", nAcc: "חשבונות", nRep: "דוחות", nRem: "העברות", nSet: "הגדרות",
+        accTitle: "חשבונות ומנוע מטבעות", incRow: "סך הכנסות", expRow: "הוצאות אישיות", obsRow: "התחייבויות", remRow: "העברות למשפחה", savRow: "חיסכון",
+        convAmtLbl: "סכום להמרה", fromLbl: "ממטבע", toLbl: "למטבע", convModalTitle: "ממיר מטבעות",
+        repTitle: "דוחות ויחסים", remRatioLbl: "יחס העברות להכנסה", savRatioLbl: "יחס חיסכון להכנסה", txCountLbl: "מספר פעולות",
+        remOblTitle: "יומן העברות והתחייבויות", setTitle: "הגדרות וגיבוי", exportBtn: "📤 ייצוא גיבוי", importBtn: "📥 ייבוא גיבוי", reset: "מחיקת כל הנתונים",
+        pwaHint: "להוספה למסך הבית: פתח את תפריט הדפדפן (⋮) ובחר הוסף למסך הבית.",
+        descLbl: "תיאור", amtLbl: "סכום", currLbl: "מטבע", save: "שמור", cancel: "ביטול", close: "סגור"
+      },
+      it: {
+        dir: "ltr", title: "Mizan Contabilità Globale", sub: "Contabile Offline", add: "+ Entrata",
+        sum: "Riepilogo Mensile", rem: "Invii Famiglia", sav: "Risparmi", rec: "Transazioni Recenti",
+        goalLbl: "Obiettivo Risparmio", editGoal: "Modifica", goalModalTitle: "Imposta Obiettivo", goalInputLbl: "Importo Obiettivo", goalCurrLbl: "Valuta", saveGoal: "Salva",
+        rateTitle: "Tassi di Cambio (per 1 USD)", rateCurrLbl: "Valuta", rateValLbl: "Tasso per 1 USD", saveRate: "Salva Tasso", resetRates: "Predefinito",
+        goalRatioLbl: "Avanzamento Obiettivo",
+        exp: "Spese Personali", remBtn: "Invio Famiglia", obsBtn: "Obblighi", savBtn: "Conto Risparmio",
+        convBtn: "Converti", empty: "Nessuna transazione.", emptyRem: "Nessun record.",
+        nHome: "Home", nAcc: "Conti", nRep: "Report", nRem: "Invii", nSet: "Impostazioni",
+        accTitle: "Conti e Valute", incRow: "Entrate Totali", expRow: "Spese Personali", obsRow: "Obblighi", remRow: "Invii Famiglia", savRow: "Risparmi",
+        convAmtLbl: "Importo", fromLbl: "Da", toLbl: "A", convModalTitle: "Convertitore Valuta",
+        repTitle: "Report e Rapporti", remRatioLbl: "Invii / Entrate", savRatioLbl: "Risparmi / Entrate", txCountLbl: "Totale Transazioni",
+        remOblTitle: "Registro Invii e Obblighi", setTitle: "Impostazioni e Backup", exportBtn: "📤 Esporta", importBtn: "📥 Importa", reset: "Cancella Tutto",
+        pwaHint: "Per installare: apri il menu del browser (⋮) e scegli Aggiungi a schermata Home.",
+        descLbl: "Descrizione", amtLbl: "Importo", currLbl: "Valuta", save: "Salva", cancel: "Annulla", close: "Chiudi"
+      },
+      sw: {
+        dir: "ltr", title: "Mizan Mhasibu wa Dunia", sub: "Hali ya Nje ya Mtandao", add: "+ Mapato",
+        sum: "Muhtasari wa Mwezi", rem: "Tuma kwa Familia", sav: "Akiba", rec: "Miamala ya Karibuni",
+        goalLbl: "Lengo la Akiba", editGoal: "Hariri Lengo", goalModalTitle: "Weka Lengo la Akiba", goalInputLbl: "Kiasi cha Lengo", goalCurrLbl: "Sarafu", saveGoal: "Hifadhi Lengo",
+        rateTitle: "Viwango vya Kubadilisha (kwa 1 USD)", rateCurrLbl: "Sarafu", rateValLbl: "Kiwango kwa 1 USD", saveRate: "Hifadhi Kiwango", resetRates: "Chaguo-msingi",
+        goalRatioLbl: "Maendeleo ya Lengo",
+        exp: "Matumizi Binafsi", remBtn: "Tuma Pesa Familia", obsBtn: "Majukumu", savBtn: "Akaunti ya Akiba",
+        convBtn: "Badilisha", empty: "Hakuna miamala bado.", emptyRem: "Hakuna rekodi.",
+        nHome: "Nyumbani", nAcc: "Akaunti", nRep: "Ripoti", nRem: "Uhamisho", nSet: "Mipangilio",
+        accTitle: "Akaunti na Sarafu", incRow: "Jumla ya Mapato", expRow: "Matumizi Binafsi", obsRow: "Majukumu", remRow: "Tuma kwa Familia", savRow: "Akiba",
+        convAmtLbl: "Kiasi", fromLbl: "Kutoka", toLbl: "Kwenda", convModalTitle: "Kigeuzi cha Sarafu",
+        repTitle: "Ripoti na Uwiano", remRatioLbl: "Uhamisho / Mapato", savRatioLbl: "Akiba / Mapato", txCountLbl: "Jumla ya Miamala",
+        remOblTitle: "Rekodi ya Uhamisho na Majukumu", setTitle: "Mipangilio na Hifadhi", exportBtn: "📤 Hamisha", importBtn: "📥 Leta", reset: "Futa Data Zote",
+        pwaHint: "Kusakinisha: fungua menyu ya kivinjari (⋮) na uchague Ongeza kwenye skrini ya kwanza.",
+        descLbl: "Maelezo", amtLbl: "Kiasi", currLbl: "Sarafu", save: "Hifadhi", cancel: "Ghairi", close: "Funga"
+      },
+      de: {
+        dir: "ltr", title: "Mizan Globale Buchhaltung", sub: "Offline-Modus", add: "+ Einnahme",
+        sum: "Monatsübersicht", rem: "Familientransfers", sav: "Ersparnisse", rec: "Letzte Buchungen",
+        goalLbl: "Sparziel", editGoal: "Ziel ändern", goalModalTitle: "Sparziel festlegen", goalInputLbl: "Zielbetrag", goalCurrLbl: "Währung", saveGoal: "Speichern",
+        rateTitle: "Wechselkurse (für 1 USD)", rateCurrLbl: "Währung", rateValLbl: "Kurs für 1 USD", saveRate: "Kurs speichern", resetRates: "Standard",
+        goalRatioLbl: "Sparziel-Fortschritt",
+        exp: "Persönliche Ausgaben", remBtn: "Familientransfer", obsBtn: "Verpflichtungen", savBtn: "Sparkonto",
+        convBtn: "Umrechnen", empty: "Noch keine Buchungen.", emptyRem: "Keine Einträge.",
+        nHome: "Start", nAcc: "Konten", nRep: "Berichte", nRem: "Transfers", nSet: "Einstellungen",
+        accTitle: "Konten & Währungen", incRow: "Gesamteinnahmen", expRow: "Persönliche Ausgaben", obsRow: "Verpflichtungen", remRow: "Familientransfers", savRow: "Ersparnisse",
+        convAmtLbl: "Betrag", fromLbl: "Von", toLbl: "Nach", convModalTitle: "Währungsrechner",
+        repTitle: "Berichte & Quoten", remRatioLbl: "Transfers / Einnahmen", savRatioLbl: "Sparen / Einnahmen", txCountLbl: "Anzahl Buchungen",
+        remOblTitle: "Transfers & Verpflichtungen", setTitle: "Einstellungen & Backup", exportBtn: "📤 Export", importBtn: "📥 Import", reset: "Alle Daten löschen",
+        pwaHint: "Zum Installieren: Browsermenü (⋮) öffnen und Zum Startbildschirm hinzufügen wählen.",
+        descLbl: "Beschreibung", amtLbl: "Betrag", currLbl: "Währung", save: "Speichern", cancel: "Abbrechen", close: "Schließen"
+      },
+      tr: {
+        dir: "ltr", title: "Mizan Küresel Muhasebe", sub: "Çevrimdışı Mod", add: "+ Gelir",
+        sum: "Aylık Özet", rem: "Aile Transferleri", sav: "Birikim", rec: "Son İşlemler",
+        goalLbl: "Birikim Hedefi", editGoal: "Hedefi Düzenle", goalModalTitle: "Birikim Hedefi Belirle", goalInputLbl: "Hedef Tutar", goalCurrLbl: "Para Birimi", saveGoal: "Kaydet",
+        rateTitle: "Döviz Kurları (1 USD karşılığı)", rateCurrLbl: "Para Birimi", rateValLbl: "1 USD Karşılığı", saveRate: "Kuru Kaydet", resetRates: "Varsayılan",
+        goalRatioLbl: "Hedef İlerlemesi",
+        exp: "Kişisel Giderler", remBtn: "Aile Transferi", obsBtn: "Yükümlülükler", savBtn: "Birikim Hesabı",
+        convBtn: "Dönüştür", empty: "Henüz işlem yok.", emptyRem: "Kayıt bulunamadı.",
+        nHome: "Ana Sayfa", nAcc: "Hesaplar", nRep: "Raporlar", nRem: "Transferler", nSet: "Ayarlar",
+        accTitle: "Hesaplar ve Kurlar", incRow: "Toplam Gelir", expRow: "Kişisel Giderler", obsRow: "Yükümlülükler", remRow: "Aile Transferleri", savRow: "Birikim",
+        convAmtLbl: "Tutar", fromLbl: "Kaynak", toLbl: "Hedef", convModalTitle: "Döviz Çevirici",
+        repTitle: "Raporlar ve Oranlar", remRatioLbl: "Transfer / Gelir", savRatioLbl: "Birikim / Gelir", txCountLbl: "Toplam İşlem",
+        remOblTitle: "Transfer ve Yükümlülük Kaydı", setTitle: "Ayarlar ve Yedekleme", exportBtn: "📤 Dışa Aktar", importBtn: "📥 İçe Aktar", reset: "Tüm Verileri Sil",
+        pwaHint: "Yüklemek için: tarayıcı menüsünü (⋮) açın ve Ana ekrana ekle seçeneğini kullanın.",
+        descLbl: "Açıklama", amtLbl: "Tutar", currLbl: "Para Birimi", save: "Kaydet", cancel: "İptal", close: "Kapat"
+      },
+      ru: {
+        dir: "ltr", title: "Мизан Глобальный Учёт", sub: "Офлайн-режим", add: "+ Доход",
+        sum: "Сводка за месяц", rem: "Переводы семье", sav: "Накопления", rec: "Последние операции",
+        goalLbl: "Цель накопления", editGoal: "Изменить цель", goalModalTitle: "Задать цель накопления", goalInputLbl: "Сумма цели", goalCurrLbl: "Валюта", saveGoal: "Сохранить",
+        rateTitle: "Курсы валют (за 1 USD)", rateCurrLbl: "Валюта", rateValLbl: "Курс за 1 USD", saveRate: "Сохранить курс", resetRates: "По умолчанию",
+        goalRatioLbl: "Прогресс цели",
+        exp: "Личные расходы", remBtn: "Перевод семье", obsBtn: "Обязательства", savBtn: "Накопительный счёт",
+        convBtn: "Конвертер", empty: "Операций пока нет.", emptyRem: "Записей нет.",
+        nHome: "Главная", nAcc: "Счета", nRep: "Отчёты", nRem: "Переводы", nSet: "Настройки",
+        accTitle: "Счета и валюты", incRow: "Всего доходов", expRow: "Личные расходы", obsRow: "Обязательства", remRow: "Переводы семье", savRow: "Накопления",
+        convAmtLbl: "Сумма", fromLbl: "Из", toLbl: "В", convModalTitle: "Конвертер валют",
+        repTitle: "Отчёты и показатели", remRatioLbl: "Переводы / Доходы", savRatioLbl: "Накопления / Доходы", txCountLbl: "Всего операций",
+        remOblTitle: "Журнал переводов и обязательств", setTitle: "Настройки и резерв", exportBtn: "📤 Экспорт", importBtn: "📥 Импорт", reset: "Сбросить все данные",
+        pwaHint: "Для установки: откройте меню браузера (⋮) и выберите «Добавить на главный экран».",
+        descLbl: "Описание", amtLbl: "Сумма", currLbl: "Валюта", save: "Сохранить", cancel: "Отмена", close: "Закрыть"
+      },
+      ja: {"title": "ミザン グローバル会計", "sub": "オフライン対応", "add": "+ 収入", "sum": "月次サマリー", "rem": "家族送金", "sav": "貯蓄残高", "rec": "最近の取引", "goalLbl": "貯蓄目標", "editGoal": "目標編集", "goalModalTitle": "貯蓄目標を設定", "goalInputLbl": "目標金額", "goalCurrLbl": "通貨", "saveGoal": "保存", "rateTitle": "為替レート（1 USD あたり）", "rateCurrLbl": "通貨", "rateValLbl": "1 USD レート", "saveRate": "レート保存", "resetRates": "初期値", "goalRatioLbl": "貯蓄目標達成率", "exp": "個人支出を記録", "remBtn": "家族へ送金", "obsBtn": "支払い義務", "savBtn": "貯蓄口座", "convBtn": "通貨換算", "empty": "取引履歴はありません。", "emptyRem": "記録はありません。", "nHome": "ホーム", "nAcc": "口座", "nRep": "レポート", "nRem": "送金", "nSet": "設定", "accTitle": "口座と為替エンジン", "incRow": "総収入", "expRow": "個人支出", "obsRow": "支払い義務", "remRow": "家族送金", "savRow": "貯蓄", "convAmtLbl": "換算金額", "fromLbl": "から", "toLbl": "へ", "convModalTitle": "為替換算", "repTitle": "レポートと比率", "remRatioLbl": "送金/収入比率", "savRatioLbl": "貯蓄/収入比率", "txCountLbl": "取引総数", "remOblTitle": "送金と支払い義務の記録", "setTitle": "設定とバックアップ", "exportBtn": "📤 バックアップ出力", "importBtn": "📥 バックアップ復元", "reset": "全データ削除", "pwaHint": "ホーム画面に追加：ブラウザメニュー（⋮）から「ホーム画面に追加」を選択。", "descLbl": "説明", "amtLbl": "金額", "currLbl": "通貨", "save": "保存", "cancel": "キャンセル", "close": "閉じる", "dir": "ltr"},
+      ko: {"title": "미잔 글로벌 회계", "sub": "오프라인 지원", "add": "+ 수입", "sum": "월간 요약", "rem": "가족 송금", "sav": "저축 잔액", "rec": "최근 거래", "goalLbl": "저축 목표", "editGoal": "목표 수정", "goalModalTitle": "저축 목표 설정", "goalInputLbl": "목표 금액", "goalCurrLbl": "통화", "saveGoal": "목표 저장", "rateTitle": "환율 (1 USD 기준)", "rateCurrLbl": "통화", "rateValLbl": "1 USD 환율", "saveRate": "환율 저장", "resetRates": "기본값", "goalRatioLbl": "저축 목표 달성률", "exp": "개인 지출 기록", "remBtn": "가족에게 송금", "obsBtn": "의무 관리", "savBtn": "저축 계좌", "convBtn": "환전", "empty": "거래 내역이 없습니다.", "emptyRem": "기록이 없습니다.", "nHome": "홈", "nAcc": "계좌", "nRep": "보고서", "nRem": "송금", "nSet": "설정", "accTitle": "계좌 및 환율 엔진", "incRow": "총 수입", "expRow": "개인 지출", "obsRow": "의무 지출", "remRow": "가족 송금", "savRow": "저축", "convAmtLbl": "환전 금액", "fromLbl": "보내는 통화", "toLbl": "받는 통화", "convModalTitle": "빠른 환전기", "repTitle": "보고서 및 비율", "remRatioLbl": "송금/수입 비율", "savRatioLbl": "저축/수입 비율", "txCountLbl": "총 거래 수", "remOblTitle": "송금 및 의무 기록", "setTitle": "설정 및 백업", "exportBtn": "📤 백업 내보내기", "importBtn": "📥 백업 가져오기", "reset": "모든 데이터 삭제", "pwaHint": "홈 화면에 추가: 브라우저 메뉴(⋮)에서 '홈 화면에 추가'를 선택하세요.", "descLbl": "내용", "amtLbl": "금액", "currLbl": "통화", "save": "저장", "cancel": "취소", "close": "닫기", "dir": "ltr"},
+      hi: {"title": "मीज़ान ग्लोबल लेखाकार", "sub": "ऑफ़लाइन स्मार्ट लेखाकार", "add": "+ आय", "sum": "मासिक सारांश", "rem": "परिवार को भेजा", "sav": "बचत शेष", "rec": "हाल के लेन-देन", "goalLbl": "बचत लक्ष्य", "editGoal": "लक्ष्य बदलें", "goalModalTitle": "बचत लक्ष्य तय करें", "goalInputLbl": "लक्ष्य राशि", "goalCurrLbl": "मुद्रा", "saveGoal": "लक्ष्य सहेजें", "rateTitle": "विनिमय दर (1 USD के लिए)", "rateCurrLbl": "मुद्रा", "rateValLbl": "1 USD की दर", "saveRate": "दर सहेजें", "resetRates": "डिफ़ॉल्ट", "goalRatioLbl": "लक्ष्य की प्रगति", "exp": "निजी खर्च दर्ज करें", "remBtn": "परिवार को पैसे भेजें", "obsBtn": "देनदारियाँ", "savBtn": "बचत खाता", "convBtn": "मुद्रा बदलें", "empty": "अभी कोई लेन-देन नहीं।", "emptyRem": "कोई रिकॉर्ड नहीं।", "nHome": "होम", "nAcc": "खाते", "nRep": "रिपोर्ट", "nRem": "ट्रांसफ़र", "nSet": "सेटिंग्स", "accTitle": "खाते और मुद्रा इंजन", "incRow": "कुल आय", "expRow": "निजी खर्च", "obsRow": "देनदारियाँ", "remRow": "परिवार को भेजा", "savRow": "बचत", "convAmtLbl": "बदलने की राशि", "fromLbl": "से", "toLbl": "में", "convModalTitle": "मुद्रा परिवर्तक", "repTitle": "रिपोर्ट और अनुपात", "remRatioLbl": "ट्रांसफ़र / आय", "savRatioLbl": "बचत / आय", "txCountLbl": "कुल लेन-देन", "remOblTitle": "ट्रांसफ़र और देनदारी लॉग", "setTitle": "सेटिंग्स और बैकअप", "exportBtn": "📤 बैकअप निर्यात", "importBtn": "📥 बैकअप आयात", "reset": "सारा डेटा मिटाएँ", "pwaHint": "इंस्टॉल करने के लिए: ब्राउज़र मेनू (⋮) खोलें और 'होम स्क्रीन पर जोड़ें' चुनें।", "descLbl": "विवरण", "amtLbl": "राशि", "currLbl": "मुद्रा", "save": "सहेजें", "cancel": "रद्द करें", "close": "बंद करें", "dir": "ltr"},
+      ur: {"title": "میزان عالمی اکاؤنٹنٹ", "sub": "آف لائن اسمارٹ اکاؤنٹنٹ", "add": "+ آمدن", "sum": "ماہانہ خلاصہ", "rem": "گھر والوں کو ترسیلات", "sav": "بچت کا بیلنس", "rec": "حالیہ لین دین", "goalLbl": "بچت کا ہدف", "editGoal": "ہدف تبدیل کریں", "goalModalTitle": "بچت کا ہدف مقرر کریں", "goalInputLbl": "ہدف کی رقم", "goalCurrLbl": "کرنسی", "saveGoal": "ہدف محفوظ کریں", "rateTitle": "شرح تبادلہ (1 USD کے لیے)", "rateCurrLbl": "کرنسی", "rateValLbl": "1 USD کی شرح", "saveRate": "شرح محفوظ کریں", "resetRates": "ڈیفالٹ", "goalRatioLbl": "ہدف کی پیش رفت", "exp": "ذاتی اخراجات درج کریں", "remBtn": "گھر پیسے بھیجیں", "obsBtn": "ذمہ داریاں", "savBtn": "بچت اکاؤنٹ", "convBtn": "کرنسی تبدیل کریں", "empty": "ابھی کوئی لین دین نہیں۔", "emptyRem": "کوئی ریکارڈ نہیں۔", "nHome": "ہوم", "nAcc": "اکاؤنٹس", "nRep": "رپورٹس", "nRem": "ترسیلات", "nSet": "ترتیبات", "accTitle": "اکاؤنٹس اور کرنسی انجن", "incRow": "کل آمدن", "expRow": "ذاتی اخراجات", "obsRow": "ذمہ داریاں", "remRow": "گھر والوں کو ترسیلات", "savRow": "بچت", "convAmtLbl": "تبدیل کرنے کی رقم", "fromLbl": "سے", "toLbl": "میں", "convModalTitle": "فوری کرنسی کنورٹر", "repTitle": "رپورٹس اور تناسب", "remRatioLbl": "ترسیلات / آمدن", "savRatioLbl": "بچت / آمدن", "txCountLbl": "کل لین دین", "remOblTitle": "ترسیلات اور ذمہ داریوں کا ریکارڈ", "setTitle": "ترتیبات اور بیک اپ", "exportBtn": "📤 بیک اپ برآمد", "importBtn": "📥 بیک اپ بحال", "reset": "تمام ڈیٹا مٹائیں", "pwaHint": "انسٹال کرنے کے لیے: براؤزر مینو (⋮) کھولیں اور 'ہوم اسکرین میں شامل کریں' چنیں۔", "descLbl": "تفصیل", "amtLbl": "رقم", "currLbl": "کرنسی", "save": "محفوظ کریں", "cancel": "منسوخ", "close": "بند کریں", "dir": "rtl"},
+      pt: {"title": "Mizan Contabilidade Global", "sub": "Contador Offline", "add": "+ Receita", "sum": "Resumo Mensal", "rem": "Envios à Família", "sav": "Saldo de Poupança", "rec": "Transações Recentes", "goalLbl": "Meta de Poupança", "editGoal": "Editar Meta", "goalModalTitle": "Definir Meta de Poupança", "goalInputLbl": "Valor da Meta", "goalCurrLbl": "Moeda", "saveGoal": "Salvar Meta", "rateTitle": "Taxas de Câmbio (por 1 USD)", "rateCurrLbl": "Moeda", "rateValLbl": "Taxa por 1 USD", "saveRate": "Salvar Taxa", "resetRates": "Padrão", "goalRatioLbl": "Progresso da Meta", "exp": "Registrar Despesas Pessoais", "remBtn": "Enviar à Família", "obsBtn": "Obrigações", "savBtn": "Conta Poupança", "convBtn": "Converter", "empty": "Nenhuma transação ainda.", "emptyRem": "Nenhum registro.", "nHome": "Início", "nAcc": "Contas", "nRep": "Relatórios", "nRem": "Envios", "nSet": "Ajustes", "accTitle": "Contas e Câmbio", "incRow": "Receita Total", "expRow": "Despesas Pessoais", "obsRow": "Obrigações", "remRow": "Envios à Família", "savRow": "Poupança", "convAmtLbl": "Valor a Converter", "fromLbl": "De", "toLbl": "Para", "convModalTitle": "Conversor de Moedas", "repTitle": "Relatórios e Índices", "remRatioLbl": "Envios / Receita", "savRatioLbl": "Poupança / Receita", "txCountLbl": "Total de Transações", "remOblTitle": "Registro de Envios e Obrigações", "setTitle": "Ajustes e Backup", "exportBtn": "📤 Exportar Backup", "importBtn": "📥 Importar Backup", "reset": "Apagar Tudo", "pwaHint": "Para instalar: abra o menu do navegador (⋮) e escolha Adicionar à tela inicial.", "descLbl": "Descrição", "amtLbl": "Valor", "currLbl": "Moeda", "save": "Salvar", "cancel": "Cancelar", "close": "Fechar", "dir": "ltr"},
+      id: {"title": "Mizan Akuntan Global", "sub": "Akuntan Pintar Offline", "add": "+ Pemasukan", "sum": "Ringkasan Bulanan", "rem": "Kiriman Keluarga", "sav": "Saldo Tabungan", "rec": "Transaksi Terbaru", "goalLbl": "Target Tabungan", "editGoal": "Ubah Target", "goalModalTitle": "Atur Target Tabungan", "goalInputLbl": "Jumlah Target", "goalCurrLbl": "Mata Uang", "saveGoal": "Simpan Target", "rateTitle": "Kurs (per 1 USD)", "rateCurrLbl": "Mata Uang", "rateValLbl": "Kurs per 1 USD", "saveRate": "Simpan Kurs", "resetRates": "Default", "goalRatioLbl": "Progres Target", "exp": "Catat Pengeluaran Pribadi", "remBtn": "Kirim ke Keluarga", "obsBtn": "Kewajiban", "savBtn": "Rekening Tabungan", "convBtn": "Konversi", "empty": "Belum ada transaksi.", "emptyRem": "Tidak ada catatan.", "nHome": "Beranda", "nAcc": "Akun", "nRep": "Laporan", "nRem": "Kiriman", "nSet": "Pengaturan", "accTitle": "Akun & Mesin Kurs", "incRow": "Total Pemasukan", "expRow": "Pengeluaran Pribadi", "obsRow": "Kewajiban", "remRow": "Kiriman Keluarga", "savRow": "Tabungan", "convAmtLbl": "Jumlah Konversi", "fromLbl": "Dari", "toLbl": "Ke", "convModalTitle": "Konverter Mata Uang", "repTitle": "Laporan & Rasio", "remRatioLbl": "Kiriman / Pemasukan", "savRatioLbl": "Tabungan / Pemasukan", "txCountLbl": "Total Transaksi", "remOblTitle": "Catatan Kiriman & Kewajiban", "setTitle": "Pengaturan & Cadangan", "exportBtn": "📤 Ekspor Cadangan", "importBtn": "📥 Impor Cadangan", "reset": "Hapus Semua Data", "pwaHint": "Untuk memasang: buka menu browser (⋮) lalu pilih Tambahkan ke layar utama.", "descLbl": "Keterangan", "amtLbl": "Jumlah", "currLbl": "Mata Uang", "save": "Simpan", "cancel": "Batal", "close": "Tutup", "dir": "ltr"},
+      fa: {"title": "میزان حسابدار جهانی", "sub": "حسابدار هوشمند آفلاین", "add": "+ درآمد", "sum": "خلاصه ماهانه", "rem": "حواله خانواده", "sav": "موجودی پس‌انداز", "rec": "تراکنش‌های اخیر", "goalLbl": "هدف پس‌انداز", "editGoal": "ویرایش هدف", "goalModalTitle": "تعیین هدف پس‌انداز", "goalInputLbl": "مبلغ هدف", "goalCurrLbl": "ارز", "saveGoal": "ذخیره هدف", "rateTitle": "نرخ ارز (برای ۱ USD)", "rateCurrLbl": "ارز", "rateValLbl": "نرخ برای ۱ USD", "saveRate": "ذخیره نرخ", "resetRates": "پیش‌فرض", "goalRatioLbl": "پیشرفت هدف", "exp": "ثبت هزینه‌های شخصی", "remBtn": "ارسال حواله خانواده", "obsBtn": "تعهدات", "savBtn": "حساب پس‌انداز", "convBtn": "تبدیل ارز", "empty": "هنوز تراکنشی نیست.", "emptyRem": "رکوردی وجود ندارد.", "nHome": "خانه", "nAcc": "حساب‌ها", "nRep": "گزارش‌ها", "nRem": "حواله‌ها", "nSet": "تنظیمات", "accTitle": "حساب‌ها و موتور ارز", "incRow": "کل درآمد", "expRow": "هزینه‌های شخصی", "obsRow": "تعهدات", "remRow": "حواله خانواده", "savRow": "پس‌انداز", "convAmtLbl": "مبلغ تبدیل", "fromLbl": "از", "toLbl": "به", "convModalTitle": "مبدل سریع ارز", "repTitle": "گزارش‌ها و نسبت‌ها", "remRatioLbl": "حواله / درآمد", "savRatioLbl": "پس‌انداز / درآمد", "txCountLbl": "کل تراکنش‌ها", "remOblTitle": "گزارش حواله‌ها و تعهدات", "setTitle": "تنظیمات و پشتیبان", "exportBtn": "📤 خروجی پشتیبان", "importBtn": "📥 بازیابی پشتیبان", "reset": "پاک کردن همه داده‌ها", "pwaHint": "برای نصب: منوی مرورگر (⋮) را باز کرده و «افزودن به صفحه اصلی» را بزنید.", "descLbl": "شرح", "amtLbl": "مبلغ", "currLbl": "ارز", "save": "ذخیره", "cancel": "لغو", "close": "بستن", "dir": "rtl"},
+      bn: {"title": "মিজান গ্লোবাল হিসাবরক্ষক", "sub": "অফলাইন স্মার্ট হিসাবরক্ষক", "add": "+ আয়", "sum": "মাসিক সারাংশ", "rem": "পরিবারকে পাঠানো", "sav": "সঞ্চয়ের ব্যালেন্স", "rec": "সাম্প্রতিক লেনদেন", "goalLbl": "সঞ্চয়ের লক্ষ্য", "editGoal": "লক্ষ্য পরিবর্তন", "goalModalTitle": "সঞ্চয়ের লক্ষ্য নির্ধারণ", "goalInputLbl": "লক্ষ্যের পরিমাণ", "goalCurrLbl": "মুদ্রা", "saveGoal": "লক্ষ্য সংরক্ষণ", "rateTitle": "বিনিময় হার (১ USD প্রতি)", "rateCurrLbl": "মুদ্রা", "rateValLbl": "১ USD এর হার", "saveRate": "হার সংরক্ষণ", "resetRates": "ডিফল্ট", "goalRatioLbl": "লক্ষ্যের অগ্রগতি", "exp": "ব্যক্তিগত খরচ লিখুন", "remBtn": "পরিবারকে টাকা পাঠান", "obsBtn": "দায়-দায়িত্ব", "savBtn": "সঞ্চয় অ্যাকাউন্ট", "convBtn": "মুদ্রা রূপান্তর", "empty": "এখনও কোনো লেনদেন নেই।", "emptyRem": "কোনো রেকর্ড নেই।", "nHome": "হোম", "nAcc": "অ্যাকাউন্ট", "nRep": "রিপোর্ট", "nRem": "রেমিটেন্স", "nSet": "সেটিংস", "accTitle": "অ্যাকাউন্ট ও মুদ্রা ইঞ্জিন", "incRow": "মোট আয়", "expRow": "ব্যক্তিগত খরচ", "obsRow": "দায়-দায়িত্ব", "remRow": "পরিবারকে পাঠানো", "savRow": "সঞ্চয়", "convAmtLbl": "রূপান্তরের পরিমাণ", "fromLbl": "থেকে", "toLbl": "এ", "convModalTitle": "দ্রুত মুদ্রা রূপান্তর", "repTitle": "রিপোর্ট ও অনুপাত", "remRatioLbl": "রেমিটেন্স / আয়", "savRatioLbl": "সঞ্চয় / আয়", "txCountLbl": "মোট লেনদেন", "remOblTitle": "রেমিটেন্স ও দায়ের তালিকা", "setTitle": "সেটিংস ও ব্যাকআপ", "exportBtn": "📤 ব্যাকআপ এক্সপোর্ট", "importBtn": "📥 ব্যাকআপ ইমপোর্ট", "reset": "সব ডেটা মুছুন", "pwaHint": "ইনস্টল করতে: ব্রাউজার মেনু (⋮) খুলে 'হোম স্ক্রিনে যোগ করুন' বেছে নিন।", "descLbl": "বিবরণ", "amtLbl": "পরিমাণ", "currLbl": "মুদ্রা", "save": "সংরক্ষণ", "cancel": "বাতিল", "close": "বন্ধ", "dir": "ltr"},
+      nl: {"title": "Mizan Wereldboekhouder", "sub": "Slimme Offline Boekhouder", "add": "+ Inkomen", "sum": "Maandoverzicht", "rem": "Familieoverschrijvingen", "sav": "Spaarsaldo", "rec": "Recente transacties", "goalLbl": "Spaardoel", "editGoal": "Doel wijzigen", "goalModalTitle": "Spaardoel instellen", "goalInputLbl": "Doelbedrag", "goalCurrLbl": "Valuta", "saveGoal": "Doel opslaan", "rateTitle": "Wisselkoersen (per 1 USD)", "rateCurrLbl": "Valuta", "rateValLbl": "Koers per 1 USD", "saveRate": "Koers opslaan", "resetRates": "Standaard", "goalRatioLbl": "Voortgang doel", "exp": "Persoonlijke uitgaven", "remBtn": "Geld naar familie", "obsBtn": "Verplichtingen", "savBtn": "Spaarrekening", "convBtn": "Omrekenen", "empty": "Nog geen transacties.", "emptyRem": "Geen gegevens.", "nHome": "Home", "nAcc": "Rekeningen", "nRep": "Rapporten", "nRem": "Overboekingen", "nSet": "Instellingen", "accTitle": "Rekeningen en valuta", "incRow": "Totaal inkomen", "expRow": "Persoonlijke uitgaven", "obsRow": "Verplichtingen", "remRow": "Familieoverschrijvingen", "savRow": "Sparen", "convAmtLbl": "Bedrag", "fromLbl": "Van", "toLbl": "Naar", "convModalTitle": "Valutaomrekenaar", "repTitle": "Rapporten en ratio's", "remRatioLbl": "Overboekingen / inkomen", "savRatioLbl": "Sparen / inkomen", "txCountLbl": "Totaal transacties", "remOblTitle": "Overboekingen en verplichtingen", "setTitle": "Instellingen en back-up", "exportBtn": "📤 Back-up exporteren", "importBtn": "📥 Back-up importeren", "reset": "Alle gegevens wissen", "pwaHint": "Installeren: open het browsermenu (⋮) en kies Toevoegen aan startscherm.", "descLbl": "Omschrijving", "amtLbl": "Bedrag", "currLbl": "Valuta", "save": "Opslaan", "cancel": "Annuleren", "close": "Sluiten", "dir": "ltr"},
+      pl: {"title": "Mizan Globalny Księgowy", "sub": "Inteligentny Księgowy Offline", "add": "+ Przychód", "sum": "Podsumowanie miesiąca", "rem": "Przelewy rodzinne", "sav": "Saldo oszczędności", "rec": "Ostatnie transakcje", "goalLbl": "Cel oszczędnościowy", "editGoal": "Zmień cel", "goalModalTitle": "Ustaw cel oszczędności", "goalInputLbl": "Kwota celu", "goalCurrLbl": "Waluta", "saveGoal": "Zapisz cel", "rateTitle": "Kursy walut (za 1 USD)", "rateCurrLbl": "Waluta", "rateValLbl": "Kurs za 1 USD", "saveRate": "Zapisz kurs", "resetRates": "Domyślne", "goalRatioLbl": "Postęp celu", "exp": "Zapisz wydatki osobiste", "remBtn": "Wyślij przelew rodzinie", "obsBtn": "Zobowiązania", "savBtn": "Konto oszczędnościowe", "convBtn": "Przelicz", "empty": "Brak transakcji.", "emptyRem": "Brak wpisów.", "nHome": "Start", "nAcc": "Konta", "nRep": "Raporty", "nRem": "Przelewy", "nSet": "Ustawienia", "accTitle": "Konta i waluty", "incRow": "Łączne przychody", "expRow": "Wydatki osobiste", "obsRow": "Zobowiązania", "remRow": "Przelewy rodzinne", "savRow": "Oszczędności", "convAmtLbl": "Kwota", "fromLbl": "Z", "toLbl": "Na", "convModalTitle": "Kalkulator walut", "repTitle": "Raporty i wskaźniki", "remRatioLbl": "Przelewy / przychody", "savRatioLbl": "Oszczędności / przychody", "txCountLbl": "Liczba transakcji", "remOblTitle": "Rejestr przelewów i zobowiązań", "setTitle": "Ustawienia i kopia", "exportBtn": "📤 Eksportuj kopię", "importBtn": "📥 Importuj kopię", "reset": "Usuń wszystkie dane", "pwaHint": "Instalacja: otwórz menu przeglądarki (⋮) i wybierz Dodaj do ekranu głównego.", "descLbl": "Opis", "amtLbl": "Kwota", "currLbl": "Waluta", "save": "Zapisz", "cancel": "Anuluj", "close": "Zamknij", "dir": "ltr"},
+      vi: {"title": "Mizan Kế Toán Toàn Cầu", "sub": "Kế Toán Thông Minh Ngoại Tuyến", "add": "+ Thu nhập", "sum": "Tóm tắt tháng", "rem": "Chuyển tiền gia đình", "sav": "Số dư tiết kiệm", "rec": "Giao dịch gần đây", "goalLbl": "Mục tiêu tiết kiệm", "editGoal": "Sửa mục tiêu", "goalModalTitle": "Đặt mục tiêu tiết kiệm", "goalInputLbl": "Số tiền mục tiêu", "goalCurrLbl": "Tiền tệ", "saveGoal": "Lưu mục tiêu", "rateTitle": "Tỷ giá (cho 1 USD)", "rateCurrLbl": "Tiền tệ", "rateValLbl": "Tỷ giá cho 1 USD", "saveRate": "Lưu tỷ giá", "resetRates": "Mặc định", "goalRatioLbl": "Tiến độ mục tiêu", "exp": "Ghi chi tiêu cá nhân", "remBtn": "Gửi tiền cho gia đình", "obsBtn": "Nghĩa vụ", "savBtn": "Tài khoản tiết kiệm", "convBtn": "Quy đổi", "empty": "Chưa có giao dịch.", "emptyRem": "Không có bản ghi.", "nHome": "Trang chủ", "nAcc": "Tài khoản", "nRep": "Báo cáo", "nRem": "Chuyển tiền", "nSet": "Cài đặt", "accTitle": "Tài khoản & tỷ giá", "incRow": "Tổng thu nhập", "expRow": "Chi tiêu cá nhân", "obsRow": "Nghĩa vụ", "remRow": "Chuyển tiền gia đình", "savRow": "Tiết kiệm", "convAmtLbl": "Số tiền quy đổi", "fromLbl": "Từ", "toLbl": "Sang", "convModalTitle": "Bộ đổi tiền nhanh", "repTitle": "Báo cáo & tỷ lệ", "remRatioLbl": "Chuyển tiền / Thu nhập", "savRatioLbl": "Tiết kiệm / Thu nhập", "txCountLbl": "Tổng số giao dịch", "remOblTitle": "Nhật ký chuyển tiền & nghĩa vụ", "setTitle": "Cài đặt & sao lưu", "exportBtn": "📤 Xuất bản sao lưu", "importBtn": "📥 Nhập bản sao lưu", "reset": "Xóa toàn bộ dữ liệu", "pwaHint": "Để cài đặt: mở menu trình duyệt (⋮) và chọn Thêm vào màn hình chính.", "descLbl": "Diễn giải", "amtLbl": "Số tiền", "currLbl": "Tiền tệ", "save": "Lưu", "cancel": "Hủy", "close": "Đóng", "dir": "ltr"},
+      th: {"title": "มิซาน นักบัญชีโลก", "sub": "นักบัญชีอัจฉริยะออฟไลน์", "add": "+ รายรับ", "sum": "สรุปรายเดือน", "rem": "เงินโอนให้ครอบครัว", "sav": "ยอดเงินออม", "rec": "รายการล่าสุด", "goalLbl": "เป้าหมายการออม", "editGoal": "แก้ไขเป้าหมาย", "goalModalTitle": "ตั้งเป้าหมายการออม", "goalInputLbl": "จำนวนเป้าหมาย", "goalCurrLbl": "สกุลเงิน", "saveGoal": "บันทึกเป้าหมาย", "rateTitle": "อัตราแลกเปลี่ยน (ต่อ 1 USD)", "rateCurrLbl": "สกุลเงิน", "rateValLbl": "อัตราต่อ 1 USD", "saveRate": "บันทึกอัตรา", "resetRates": "ค่าเริ่มต้น", "goalRatioLbl": "ความคืบหน้าเป้าหมาย", "exp": "บันทึกรายจ่ายส่วนตัว", "remBtn": "โอนเงินให้ครอบครัว", "obsBtn": "ภาระผูกพัน", "savBtn": "บัญชีออมทรัพย์", "convBtn": "แปลงสกุลเงิน", "empty": "ยังไม่มีรายการ", "emptyRem": "ไม่มีบันทึก", "nHome": "หน้าหลัก", "nAcc": "บัญชี", "nRep": "รายงาน", "nRem": "การโอน", "nSet": "ตั้งค่า", "accTitle": "บัญชีและอัตราแลกเปลี่ยน", "incRow": "รายรับรวม", "expRow": "รายจ่ายส่วนตัว", "obsRow": "ภาระผูกพัน", "remRow": "เงินโอนให้ครอบครัว", "savRow": "เงินออม", "convAmtLbl": "จำนวนที่จะแปลง", "fromLbl": "จาก", "toLbl": "เป็น", "convModalTitle": "ตัวแปลงสกุลเงินด่วน", "repTitle": "รายงานและสัดส่วน", "remRatioLbl": "เงินโอน / รายรับ", "savRatioLbl": "เงินออม / รายรับ", "txCountLbl": "จำนวนรายการทั้งหมด", "remOblTitle": "บันทึกการโอนและภาระผูกพัน", "setTitle": "ตั้งค่าและสำรองข้อมูล", "exportBtn": "📤 ส่งออกข้อมูลสำรอง", "importBtn": "📥 นำเข้าข้อมูลสำรอง", "reset": "ลบข้อมูลทั้งหมด", "pwaHint": "วิธีติดตั้ง: เปิดเมนูเบราว์เซอร์ (⋮) แล้วเลือก เพิ่มลงในหน้าจอหลัก", "descLbl": "รายละเอียด", "amtLbl": "จำนวนเงิน", "currLbl": "สกุลเงิน", "save": "บันทึก", "cancel": "ยกเลิก", "close": "ปิด", "dir": "ltr"},
+      ms: {"title": "Mizan Akauntan Global", "sub": "Akauntan Pintar Luar Talian", "add": "+ Pendapatan", "sum": "Ringkasan Bulanan", "rem": "Kiriman Keluarga", "sav": "Baki Simpanan", "rec": "Transaksi Terkini", "goalLbl": "Sasaran Simpanan", "editGoal": "Ubah Sasaran", "goalModalTitle": "Tetapkan Sasaran Simpanan", "goalInputLbl": "Jumlah Sasaran", "goalCurrLbl": "Mata Wang", "saveGoal": "Simpan Sasaran", "rateTitle": "Kadar Tukaran (setiap 1 USD)", "rateCurrLbl": "Mata Wang", "rateValLbl": "Kadar bagi 1 USD", "saveRate": "Simpan Kadar", "resetRates": "Lalai", "goalRatioLbl": "Kemajuan Sasaran", "exp": "Catat Perbelanjaan Peribadi", "remBtn": "Hantar kepada Keluarga", "obsBtn": "Komitmen", "savBtn": "Akaun Simpanan", "convBtn": "Tukar", "empty": "Tiada transaksi lagi.", "emptyRem": "Tiada rekod.", "nHome": "Utama", "nAcc": "Akaun", "nRep": "Laporan", "nRem": "Kiriman", "nSet": "Tetapan", "accTitle": "Akaun & Enjin Mata Wang", "incRow": "Jumlah Pendapatan", "expRow": "Perbelanjaan Peribadi", "obsRow": "Komitmen", "remRow": "Kiriman Keluarga", "savRow": "Simpanan", "convAmtLbl": "Jumlah Ditukar", "fromLbl": "Dari", "toLbl": "Ke", "convModalTitle": "Penukar Mata Wang", "repTitle": "Laporan & Nisbah", "remRatioLbl": "Kiriman / Pendapatan", "savRatioLbl": "Simpanan / Pendapatan", "txCountLbl": "Jumlah Transaksi", "remOblTitle": "Rekod Kiriman & Komitmen", "setTitle": "Tetapan & Sandaran", "exportBtn": "📤 Eksport Sandaran", "importBtn": "📥 Import Sandaran", "reset": "Padam Semua Data", "pwaHint": "Untuk pasang: buka menu pelayar (⋮) dan pilih Tambah ke skrin utama.", "descLbl": "Keterangan", "amtLbl": "Jumlah", "currLbl": "Mata Wang", "save": "Simpan", "cancel": "Batal", "close": "Tutup", "dir": "ltr"}
+  };
+  var EXTRA = {"ar": {"sure": "هل أنت متأكد؟", "del": "حذف"}, "en": {"sure": "Are you sure?", "del": "Delete"}, "fr": {"sure": "Êtes-vous sûr ?", "del": "Suppr."}, "es": {"sure": "¿Está seguro?", "del": "Borrar"}, "zh": {"sure": "确定吗？", "del": "删除"}, "he": {"sure": "האם אתה בטוח?", "del": "מחק"}, "it": {"sure": "Sei sicuro?", "del": "Elimina"}, "sw": {"sure": "Una uhakika?", "del": "Futa"}, "de": {"sure": "Sind Sie sicher?", "del": "Löschen"}, "tr": {"sure": "Emin misiniz?", "del": "Sil"}, "ru": {"sure": "Вы уверены?", "del": "Удал."}, "ja": {"sure": "よろしいですか？", "del": "削除"}, "ko": {"sure": "확실합니까?", "del": "삭제"}, "hi": {"sure": "क्या आप निश्चित हैं?", "del": "हटाएँ"}, "ur": {"sure": "کیا آپ کو یقین ہے؟", "del": "حذف"}, "pt": {"sure": "Tem certeza?", "del": "Apagar"}, "id": {"sure": "Apakah Anda yakin?", "del": "Hapus"}, "fa": {"sure": "مطمئن هستید؟", "del": "حذف"}, "bn": {"sure": "আপনি কি নিশ্চিত?", "del": "মুছুন"}, "nl": {"sure": "Weet u het zeker?", "del": "Wissen"}, "pl": {"sure": "Czy na pewno?", "del": "Usuń"}, "vi": {"sure": "Bạn có chắc không?", "del": "Xóa"}, "th": {"sure": "แน่ใจหรือไม่?", "del": "ลบ"}, "ms": {"sure": "Adakah anda pasti?", "del": "Padam"}};
+  Object.keys(EXTRA).forEach(function (k) { if (LANGS[k]) { LANGS[k].sure = EXTRA[k].sure; LANGS[k].del = EXTRA[k].del; } });
+
+  var IDMAP = {
+    title: ["uiTitle"], sub: ["uiSub"], add: ["btnTopAdd", "btnSecAdd"], sum: ["uiSummary"], rem: ["uiRem"], sav: ["uiSav"], rec: ["uiRecent"],
+    goalLbl: ["txtGoalLbl"], editGoal: ["txtEditGoal"], goalModalTitle: ["txtGoalModalTitle"], goalInputLbl: ["txtGoalInputLbl"], goalCurrLbl: ["txtGoalCurrLbl"], saveGoal: ["txtSaveGoalBtn"],
+    rateTitle: ["txtRateTitle"], rateCurrLbl: ["txtRateCurrLbl"], rateValLbl: ["txtRateValLbl"], saveRate: ["btnSaveRate"], resetRates: ["btnResetRates"], goalRatioLbl: ["txtGoalRatioLbl"],
+    exp: ["txtExpense"], remBtn: ["txtRemittance"], obsBtn: ["txtObligation"], savBtn: ["txtSaving"], convBtn: ["txtConvBtn"],
+    nHome: ["nav-home"], nAcc: ["nav-accounts"], nRep: ["nav-reports"], nRem: ["nav-remittances"], nSet: ["nav-settings"],
+    accTitle: ["txtAccTitle"], incRow: ["txtIncRow"], expRow: ["txtExpRow"], obsRow: ["txtObsRow"], remRow: ["txtRemRow"], savRow: ["txtSavRow"],
+    convAmtLbl: ["txtConvAmtLbl"], fromLbl: ["txtFromLbl", "txtQfromLbl"], toLbl: ["txtToLbl", "txtQtoLbl"], convModalTitle: ["txtConvModalTitle"],
+    repTitle: ["txtRepTitle"], remRatioLbl: ["txtRemRatioLbl"], savRatioLbl: ["txtSavRatioLbl"], txCountLbl: ["txtTxCountLbl"],
+    remOblTitle: ["txtRemOblTitle"], setTitle: ["txtSetTitle"], exportBtn: ["btnExport"], importBtn: ["btnImport"], reset: ["btnReset"], pwaHint: ["txtPwaHint"],
+    descLbl: ["txtDescLbl"], amtLbl: ["txtAmtLbl", "txtQamtLbl"], currLbl: ["txtCurrLbl"], save: ["txtSaveBtn"], cancel: ["btnCloseTx", "btnCloseGoal"], close: ["btnCloseConv"]
+  };
+  // note: "save" and "saveGoal" both target different ids; txtSaveBtn is set by "save"
+  var TYPES = {
+    income:     { ico: "💰", key: "incRow", pos: true },
+    expense:    { ico: "🛒", key: "expRow", pos: false },
+    remittance: { ico: "💸", key: "remRow", pos: false },
+    obligation: { ico: "📅", key: "obsRow", pos: false },
+    saving:     { ico: "🐷", key: "savRow", pos: true }
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function detect() {
+    try {
+      var l = (navigator.language || "ar").toLowerCase().split("-")[0];
+      if (LANGS[l]) return l;
+    } catch (e) {}
+    return "ar";
+  }
+  function fix(s) {
+    s = s || {};
+    s.tx = Array.isArray(s.tx) ? s.tx : [];
+    s.rates = Object.assign({}, RATES_DEF, s.rates || {});
+    s.goal = s.goal && s.goal.amt ? s.goal : { amt: 10000, curr: "SAR" };
+    s.lang = LANGS[s.lang] ? s.lang : detect();
+    s.curr = s.rates[s.curr] ? s.curr : "SAR";
+    return s;
+  }
+  function load() { try { return fix(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return fix({}); } }
+  var S = load();
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function t(k) { var l = LANGS[S.lang] || {}; return l[k] != null ? l[k] : (LANGS.en[k] || ""); }
+  function conv(a, f, to) { return a / S.rates[f] * S.rates[to]; }
+  function fmt(n) { return (Number(n) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function setText(id, v) { var e = $(id); if (e) e.textContent = v; }
+
+  function totals(cur) {
+    var r = { income: 0, expense: 0, remittance: 0, obligation: 0, saving: 0 };
+    S.tx.forEach(function (x) { if (r[x.type] != null) r[x.type] += conv(x.amt, x.curr, cur); });
+    r.bal = r.income - r.expense - r.remittance - r.obligation - r.saving;
+    return r;
+  }
+
+  function applyLang() {
+    var rtl = !!RTL[S.lang];
+    document.documentElement.lang = S.lang;
+    document.documentElement.dir = rtl ? "rtl" : "ltr";
+    $("appRoot").dir = rtl ? "rtl" : "ltr";
+    document.title = t("title");
+    Object.keys(IDMAP).forEach(function (k) { IDMAP[k].forEach(function (id) { setText(id, t(k)); }); });
+    $("langSel").value = S.lang;
+    $("currSel").value = S.curr;
+  }
+
+  function txRow(x, showDel) {
+    var ty = TYPES[x.type] || TYPES.income;
+    var shown = conv(x.amt, x.curr, S.curr);
+    var d = ""; try { d = new Date(x.ts).toLocaleDateString(S.lang); } catch (e) { d = new Date(x.ts).toLocaleDateString(); }
+    var sign = ty.pos ? "+" : "−";
+    var orig = x.curr !== S.curr ? '<small dir="ltr">' + fmt(x.amt) + " " + x.curr + "</small>" : "";
+    return '<div class="tx"><span class="tx-ico">' + ty.ico + '</span>' +
+      '<div class="tx-m"><b>' + esc(x.desc) + '</b><small>' + esc(t(ty.key)) + " · " + esc(d) + '</small></div>' +
+      '<div class="tx-r"><span class="' + (ty.pos ? "pos" : "neg") + '">' + sign + fmt(shown) + " " + S.curr + "</span>" + orig +
+      (showDel ? '<button type="button" class="del" onclick="mizanDel(' + x.id + ')">' + esc(t("del")) + "</button>" : "") + "</div></div>";
+  }
+
+  var ABOUT = {ar:"ميزان — المحاسب الذكي للمغترب في العالم\n\nفي قلب الغربة، حيث تتشابك المسافات بالأحلام، وتلتقي كفاحات العمل اليومي بحنين الأسرة والوطن، وُلد «ميزان — المحاسب الذكي للمغترب في العالم»؛ ليكون أول منظومة محاسبية ذكية متكاملة تُبتكر وتُنشر على مستوى العالم خصيصاً لصوت المغترب وواقعه المالي والإنساني، على يد مبتكره ومؤسسه بهاء الدين علي زايد (الحاصل على ماجستير في الإدارة المالية بدرجة امتياز مع مرتبة الشرف الأولى من كامبريدج الدولية، والباحث في الدراسات العليا لإدارة الموارد البشرية).\n\nلم يأتِ «ميزان» مجرد أداة عابرة للأرقام، بل جاء ليعيد للمغترب طمأنينة التخطيط واتزان القرار؛ يجمع بين دقة المحاسبة ومرونة الحركة، ويمنح المستخدم قدرة حقيقية على ضبط دخله، وتنظيم مصروفاته الشخصية، ومتابعة تحويلاته العائلية والتزاماته، وبناء مدخراته وأهدافه المالية عبر عملات متعددة وأسعار صرف قابلة للتخصيص، مع دعم واسع للغات العالمية والعمل السلس حتى في وضع الأوفلاين، والنسخ الاحتياطي والاستعادة بكل أمان.\n\nإنه جسر ثقة يربط جهد اليوم بحلم الغد، ويحوّل كل رقم في حياة المغترب إلى خطوة واعية نحو الاستقرار والازدهار؛ ابتكار عالمي انطلق من رؤية إنسانية ومالية عميقة ليخدم المغتربين أينما كانوا على امتداد العالم.", en:"Mizan — The Smart Accountant for the Expatriate Worldwide\n\nAmidst the distance of life abroad—where daily perseverance meets devotion to family and homeland—Mizan (The Smart Accountant for the Expatriate Worldwide) emerged as the world's first smart accounting application created and published specifically for expatriates, conceived and developed by its founder Baha Eldien Ali Zayed (Master of Financial Management with Distinction and First-Class Honors from Cambridge International, and doctoral researcher in Human Resources Management).\n\nMore than a ledger of figures, Mizan brings clarity, balance, and peace of mind to every financial decision. It empowers expatriates to track income, manage personal expenses, monitor family remittances and obligations, build savings toward meaningful goals across multiple currencies with customizable exchange rates, navigate seamlessly across global languages, work reliably offline, and safeguard data through effortless backup and restore.\n\nMizan is a bridge between today's hard work and tomorrow's security—turning every number into a purposeful step toward stability and prosperity for expatriates across the globe."};
+  function bars() {
+    var host = $("view-reports");
+    var box = $("rBars");
+    if (!box) { box = document.createElement("div"); box.id = "rBars"; box.style.marginTop = "12px"; host.appendChild(box); }
+    var r = totals(S.curr), base = Math.max(r.income, r.expense + r.remittance + r.obligation + r.saving, 1);
+    var items = [["incRow", r.income, "#22c55e"], ["expRow", r.expense, "#f87171"], ["obsRow", r.obligation, "#f59e0b"], ["remRow", r.remittance, "#38bdf8"], ["savRow", r.saving, "#a78bfa"]];
+    box.innerHTML = items.map(function (i) {
+      return '<div class="bar-row"><div class="lbl"><span>' + esc(t(i[0])) + "</span><span>" + fmt(i[1]) + " " + S.curr + '</span></div><div class="bar"><i style="width:' + Math.min(100, i[1] / base * 100).toFixed(1) + "%;background:" + i[2] + '"></i></div></div>';
+    }).join("");
+  }
+
+  function render() {
+    applyLang();
+    var r = totals(S.curr);
+    setText("valBal", fmt(r.bal) + " " + S.curr);
+    setText("valRem", fmt(r.remittance) + " " + S.curr);
+    setText("valSav", fmt(r.saving) + " " + S.curr);
+    var gs = totals(S.goal.curr).saving, pct = Math.min(100, gs / S.goal.amt * 100) || 0;
+    setText("txtGoalProgress", fmt(gs) + " / " + fmt(S.goal.amt) + " " + S.goal.curr);
+    setText("txtGoalPct", Math.round(pct) + "%");
+    $("goalBar").style.width = pct.toFixed(1) + "%";
+    var list = $("txList");
+    var sorted = S.tx.slice().sort(function (a, b) { return b.ts - a.ts; });
+    list.innerHTML = sorted.length ? sorted.slice(0, 30).map(function (x) { return txRow(x, true); }).join("") : '<div style="text-align:center;color:#94a3b8;font-size:12px;">' + esc(t("empty")) + "</div>";
+    var ro = sorted.filter(function (x) { return x.type === "remittance" || x.type === "obligation"; });
+    $("remOblList").innerHTML = ro.length ? ro.map(function (x) { return txRow(x, true); }).join("") : '<div style="text-align:center;color:#94a3b8;font-size:12px;">' + esc(t("emptyRem")) + "</div>";
+    setText("accInc", fmt(r.income)); setText("accExp", fmt(r.expense)); setText("accObs", fmt(r.obligation)); setText("accRem", fmt(r.remittance)); setText("accSav", fmt(r.saving));
+    var inc = r.income || 0;
+    setText("rRem", (inc ? r.remittance / inc * 100 : 0).toFixed(1) + "%");
+    setText("rSav", (inc ? r.saving / inc * 100 : 0).toFixed(1) + "%");
+    setText("rGoal", Math.round(pct) + "%");
+    setText("rCnt", String(S.tx.length));
+    bars();
+    var ab=$("aboutBox"); if(ab) ab.textContent = ABOUT[S.lang==="ar"?"ar":"en"]; var ah=$("aboutHead"); if(ah) ah.textContent = S.lang==="ar"?"عن التطبيق":"About";
+    mizanSyncRate();
+    mizanDrawConv("c"); mizanDrawConv("q");
+  }
+
+  // ---------- exposed handlers ----------
+  var W = window;
+  W.mizanChangeLang = function (v) { if (!LANGS[v]) return; S.lang = v; save(); render(); };
+  W.mizanChangeCurr = function (v) { if (!S.rates[v]) return; S.curr = v; save(); render(); };
+  W.mizanTab = function (name) {
+    ["home", "accounts", "reports", "remittances", "settings"].forEach(function (n) {
+      $("view-" + n).classList.toggle("hide", n !== name);
+      $("nav-" + n).classList.toggle("active", n === name);
+    });
+    window.scrollTo(0, 0);
+  };
+  W.mizanOpenTx = function (type) {
+    $("mType").value = type;
+    $("mDesc").value = ""; $("mAmt").value = ""; $("mCurr").value = S.curr;
+    $("mHead").textContent = type === "income" ? t("add").replace(/^\+\s*/, "") : t({ expense: "exp", remittance: "remBtn", obligation: "obsBtn", saving: "savBtn" }[type]);
+    $("txModal").classList.add("show");
+    setTimeout(function () { try { $("mDesc").focus(); } catch (e) {} }, 60);
+  };
+  W.mizanSubmitTx = function (e) {
+    e.preventDefault();
+    var amt = parseFloat($("mAmt").value);
+    var desc = $("mDesc").value.trim();
+    if (!desc || !(amt > 0)) return;
+    S.tx.push({ id: Date.now(), type: $("mType").value, desc: desc, amt: amt, curr: $("mCurr").value, ts: Date.now() });
+    save(); W.mizanCloseModal("txModal"); render();
+  };
+  W.mizanDel = function (id) {
+    if (!confirm(t("sure"))) return;
+    S.tx = S.tx.filter(function (x) { return x.id !== id; }); save(); render();
+  };
+  W.mizanCloseModal = function (id) { $(id).classList.remove("show"); };
+  W.mizanOpenGoal = function () { $("gAmt").value = S.goal.amt; $("gCurr").value = S.goal.curr; $("goalModal").classList.add("show"); };
+  W.mizanSubmitGoal = function (e) {
+    e.preventDefault();
+    var a = parseFloat($("gAmt").value); if (!(a > 0)) return;
+    S.goal = { amt: a, curr: $("gCurr").value }; save(); W.mizanCloseModal("goalModal"); render();
+  };
+  W.mizanOpenConv = function () { $("qFrom").value = S.curr; $("qTo").value = S.curr === "USD" ? "SAR" : "USD"; W.mizanDrawConv("q"); $("convModal").classList.add("show"); };
+  W.mizanDrawConv = function (p) {
+    var a = parseFloat($(p + "Amt").value) || 0, f = $(p + "From").value, to = $(p + "To").value;
+    setText(p + "Out", fmt(conv(a, f, to)) + " " + to);
+  };
+  W.mizanSyncRate = function () { var c = $("rateCurr").value; $("rateVal").value = S.rates[c]; };
+  W.mizanSaveRate = function () {
+    var c = $("rateCurr").value, v = parseFloat($("rateVal").value);
+    if (!(v > 0) || c === "USD") { W.mizanSyncRate(); return; }
+    S.rates[c] = v; save(); render();
+  };
+  W.mizanResetRates = function () { S.rates = Object.assign({}, RATES_DEF); save(); render(); };
+  W.mizanExport = function () {
+    var json = JSON.stringify(S, null, 2);
+    try { if (navigator.clipboard) navigator.clipboard.writeText(json); } catch (e) {}
+    try {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+      a.download = "mizan-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.appendChild(a); a.click(); a.remove();
+    } catch (e) {}
+  };
+  W.mizanImport = function () {
+    var inp = document.createElement("input"); inp.type = "file"; inp.accept = ".json,application/json,text/plain";
+    inp.onchange = function () {
+      var f = inp.files && inp.files[0]; if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        try { var d = JSON.parse(rd.result); if (!d || !Array.isArray(d.tx)) throw 0; if (!confirm(t("sure"))) return; S = fix(d); save(); render(); }
+        catch (e) { alert("✖"); }
+      };
+      rd.readAsText(f);
+    };
+    inp.click();
+  };
+  W.mizanResetData = function () {
+    if (!confirm(t("sure"))) return;
+    var lang = S.lang; S = fix({ lang: lang }); save(); render();
+  };
+
+  // close modals by tapping the dark background
+  ["txModal", "goalModal", "convModal"].forEach(function (id) {
+    $(id).addEventListener("click", function (e) { if (e.target === this) W.mizanCloseModal(id); });
+  });
+  render();
+})();
+
+  </script>
+</body>
+</html>
