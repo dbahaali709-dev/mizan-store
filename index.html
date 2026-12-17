@@ -1,476 +1,236 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head> <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script> <script src="order.js" defer></script>
-  <meta charset="UTF-8" /><meta name="google-site-verification" content="OtJ7m4SuJTFNH1Fa-AJuTfOUakQ8LzdbLxsm98Dp62o" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>متجر ميزان بهاء العالمي | Mizan Baha Global Store</title>
-  <style>
-    :root {
-      --bg: #070c18;
-      --surface: #0d1526;
-      --card: #121f38;
-      --card-2: #172848;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --gold: #f59e0b;
-      --gold-2: #fbbf24;
-      --green: #10b981;
-      --green-dark: #059669;
-      --blue: #2563eb;
-      --blue-dark: #1d4ed8;
-      --teal: #0d9488;
-      --red: #ef4444;
-      --border: rgba(148, 163, 184, 0.22);
-    }
-
-    * {
-      box-sizing: border-box;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-    }
-
-    body {
-      margin: 0;
-      background: radial-gradient(circle at top, #111e38 0%, var(--bg) 68%);
-      color: var(--text);
-      line-height: 1.65;
-      padding-bottom: 56px;
-    }
-
-    .ltr-text {
-      direction: ltr;
-      unicode-bidi: isolate;
-      text-align: left;
-    }
-
-    header {
-      background: rgba(9, 15, 28, 0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      padding: 12px 16px;
-    }
-
-    .header-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .logo-m {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--gold-2), var(--gold));
-      color: #0b1120;
-      font-weight: 900;
-      font-size: 1.45rem;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .title-ar {
-      margin: 0;
-      font-size: 1.15rem;
-      font-weight: 900;
-    }
-
-    .title-en {
-      margin: 1px 0;
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--gold-2);
-    }
-
-    .founder-text {
-      margin: 2px 0 0;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      font-weight: 600;
-    }
-
-    .header-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    select, input {
-      width: 100%;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 13px;
-      font-size: 0.95rem;
-    }
-
-    .header-controls select {
-      width: auto;
-      padding: 8px 11px;
-    }
-
-    button {
-      border: none;
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 0.95rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
-    }
-
-    button:active {
-      transform: scale(0.98);
-    }
-
-    .btn-green {
-      background: var(--green);
-      color: #04130d;
-    }
-
-    .btn-green:hover {
-      background: var(--green-dark);
-      color: #ffffff;
-    }
-
-    .btn-blue {
-      background: var(--blue);
-      color: #ffffff;
-    }
-
-    .btn-blue:hover {
-      background: var(--blue-dark);
-    }
-
-    .btn-gold {
-      background: var(--gold);
-      color: #0b1120;
-    }
-
-    .btn-teal {
-      background: var(--teal);
-      color: #ffffff;
-    }
-
-    .btn-dark {
-      background: #283548;
-      color: #f8fafc;
-    }
-
-    .btn-red {
-      background: var(--red);
-      color: #ffffff;
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: 20px auto;
-      padding: 0 16px;
-    }
-
-    .hero-panel {
-      background: linear-gradient(160deg, var(--card) 0%, var(--card-2) 100%);
-      border: 1px solid rgba(251, 191, 36, 0.25);
-      border-radius: 22px;
-      padding: 24px 18px;
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .hero-panel h1 {
-      margin: 0 0 6px;
-      font-size: clamp(1.35rem, 3vw, 2rem);
-      color: var(--gold-2);
-      font-weight: 900;
-    }
-
-    .hero-panel h2 {
-      margin: 0 0 12px;
-      font-size: clamp(1.05rem, 2.2vw, 1.35rem);
-      color: var(--text);
-      font-weight: 800;
-    }
-
-    .hero-founder {
-      margin: 0 0 12px;
-      color: var(--gold-2);
-      font-weight: 700;
-      font-size: 0.96rem;
-    }
-
-    .hero-p-ar {
-      max-width: 820px;
-      margin: 0 auto 8px;
-      color: #e2e8f0;
-      font-size: 0.96rem;
-    }
-
-    .hero-p-en {
-      max-width: 820px;
-      margin: 0 auto 18px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .pills-col {
-      max-width: 440px;
-      margin: 0 auto 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .pill-item {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-
-    .section-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 22px;
-    }
-
-    .section-head {
-      border-right: 4px solid var(--gold);
-      padding-right: 12px;
-      margin-bottom: 16px;
-    }
-
-    .section-head h2 {
-      margin: 0;
-      font-size: 1.22rem;
-      font-weight: 900;
-    }
-
-    .section-head .en-sub {
-      margin: 2px 0 0;
-      color: var(--gold-2);
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .gateway-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-
-    .gateway-card:last-child {
-      margin-bottom: 0;
-    }
-
-    .gateway-title-ar {
-      margin: 0;
-      color: var(--gold-2);
-      font-size: 1.08rem;
-      font-weight: 800;
-    }
-
-    .gateway-title-en {
-      margin: 2px 0 10px;
-      color: var(--gold-2);
-      font-size: 0.96rem;
-      font-weight: 700;
-    }
-
-    .gateway-desc-ar {
-      margin: 0 0 4px;
-      color: #e2e8f0;
-      font-size: 0.92rem;
-    }
-
-    .gateway-desc-en {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .product-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-
-    .product-card:last-child {
-      margin-bottom: 0;
-    }
-
-    .product-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .price-pill {
-      background: rgba(16, 185, 129, 0.16);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      border-radius: 12px;
-      padding: 6px 14px;
-      font-weight: 900;
-      font-size: 1.05rem;
-    }
-
-    .cat-pill {
-      background: rgba(245, 158, 11, 0.14);
-      color: var(--gold-2);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      border-radius: 12px;
-      padding: 6px 12px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .prod-name-ar {
-      margin: 0;
-      font-size: 1.18rem;
-      font-weight: 900;
-    }
-
-    .prod-name-en {
-      margin: 2px 0 10px;
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: #e2e8f0;
-    }
-
-    .prod-desc-ar {
-      margin: 0 0 4px;
-      color: #cbd5e1;
-      font-size: 0.92rem;
-    }
-
-    .prod-desc-en {
-      margin: 0 0 16px;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .order-modal-box {
-      background: var(--card);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      border-radius: 20px;
-      padding: 20px;
-    }
-
-    .modal-header-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-    }
-
-    .close-x {
-      width: 38px;
-      height: 38px;
-      padding: 0;
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 1.1rem;
-      flex-shrink: 0;
-    }
-
-    .field-group {
-      margin-bottom: 14px;
-    }
-
-    .field-label {
-      display: block;
-      margin-bottom: 6px;
-      font-weight: 800;
-      font-size: 0.94rem;
-    }
-
-    .actions-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .bankak-reveal {
-      background: rgba(13, 148, 136, 0.16);
-      border: 1px solid rgba(45, 212, 191, 0.45);
-      border-radius: 14px;
-      padding: 14px;
-      margin-top: 14px;
-      line-height: 1.85;
-    }
-
-    .summary-output {
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      border-radius: 14px;
-      padding: 14px;
-      margin-top: 14px;
-      white-space: pre-line;
-      font-size: 0.9rem;
-    }
-
-    .history-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-  </style>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1120">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ميزان بهاء">
+<link id="pwaManifest" rel="manifest" href="">
+<title>متجر ميزان بهاء العالمي | Mizan Baha Global Store</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:hidden;background:#0b1120;color:#f8fafc;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.45}
+body{padding:10px}
+.wrap{width:100%;max-width:1040px;margin:0 auto}
+.box{width:100%;background:#131c31;border:1px solid #263554;border-radius:12px;padding:11px;margin-bottom:10px}
+.top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.logo{width:38px;height:38px;border-radius:10px;background:#f5b82e;color:#0b1120;font-weight:900;font-size:19px;display:grid;place-items:center;flex-shrink:0}
+.brand-txt{min-width:0;flex:1}
+.brand-name{font-weight:800;font-size:14px;overflow-wrap:anywhere}
+.founder{color:#94a3b8;font-size:11px;overflow-wrap:anywhere}
+.gold{color:#f5b82e;font-weight:800}
+.muted{color:#94a3b8;font-size:11px;overflow-wrap:anywhere}
+.controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px}
+select,input{background:#1a2642;color:#f8fafc;border:1px solid #2b3c61;border-radius:8px;padding:6px 8px;font-size:11px;max-width:100%}
+.btn{background:#f5b82e;color:#0b1120;border:0;border-radius:8px;padding:6px 9px;font-weight:800;cursor:pointer;font-size:11px;white-space:nowrap;flex-shrink:0}
+.btn-g{background:#16a34a;color:#fff;border:0;border-radius:8px;padding:7px 10px;font-weight:800;cursor:pointer;font-size:11px;white-space:nowrap;flex-shrink:0;margin-inline-start:auto}
+.hero{text-align:center}
+.hero-t{font-size:14px;color:#f5b82e;font-weight:800}
+.hero-d{color:#94a3b8;font-size:11px;margin-top:4px}
+.sec-bar{padding:8px 11px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:100%;margin-bottom:12px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}}
+.card{background:#131c31;border:1px solid #263554;border-radius:10px;padding:6px;display:flex;flex-direction:column;justify-content:space-between;gap:5px;min-width:0}
+.pic{width:100%;aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:#1a2642;display:flex;align-items:center;justify-content:center}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.title{font-size:10.5px;font-weight:700;line-height:1.3;min-height:28px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:3px;border-top:1px solid #263554;padding-top:5px}
+.price{color:#f5b82e;font-weight:800;font-size:10.5px;white-space:nowrap}
+.add{background:#f5b82e;color:#0b1120;border:0;border-radius:6px;padding:4px 6px;font-weight:800;cursor:pointer;font-size:9.5px;white-space:nowrap;flex-shrink:0}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+a.link{display:inline-block;background:#1a2642;color:#f8fafc;border:1px solid #2b3c61;text-decoration:none;padding:5px 8px;border-radius:7px;font-size:10.5px;font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:12px;z-index:99}
+.modal.open{display:flex}
+.m-box{background:#131c31;border:1px solid #2b3c61;border-radius:12px;padding:13px;width:100%;max-width:480px;max-height:88vh;overflow:auto}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #263554;font-size:12px}
+.field{margin-top:8px}.field label{display:block;font-size:11px;color:#94a3b8;margin-bottom:3px}.field input,.field select{width:100%}
+pre{background:#0b1120;padding:8px;border-radius:8px;font-size:10px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}
+</style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="brand-box">
-        <div class="logo-m">M</div>
-        <div>
-          <p class="title-ar">متجر ميزان بهاء العالمي</p>
-          <p class="title-en ltr-text">Mizan Baha Global Store</p>
-          <p class="founder-text">المؤسس: د. بهاء الدين علي زايد | <span class="ltr-text">Founder: Dr. Baha Eldien Ali Zayed</span></p>
-        </div>
-      </div>
+<div class="wrap">
 
-      <div class="header-controls">
-        <select id="langSelect" aria-label="Language">
-          <option value="ar">العربية + English (AR/EN)</option>
-          <option value="en">English + العربية (EN/AR)</option>
+  <div class="box">
+    <div class="top">
+      <div class="logo">M</div>
+      <div class="brand-txt">
+        <div class="brand-name" id="tBrand">متجر ميزان بهاء العالمي | Mizan Baha Global Store</div>
+        <div class="founder" id="tFounder">المؤسس: د. بهاء الدين علي زايد | Dr. Baha Eldien Ali Zayed</div>
+      </div>
+    </div>
+    <div class="controls">
+      <select id="lang" onchange="setLang()">
+        <option value="ar">العربية (AR)</option>
+        <option value="en">English (EN)</option>
+        <option value="fr">Français (FR)</option>
+        <option value="es">Español (ES)</option>
+        <option value="zh">中文 (ZH)</option>
+        <option value="he">עברית (HE)</option>
+      </select>
+      <select id="curr" onchange="upd()">
+        <option value="USD">($) USD</option>
+        <option value="SAR">﷼ SAR</option>
+        <option value="AED">د.إ AED</option>
+        <option value="EUR">€ EUR</option>
+      </select>
+      <button type="button" class="btn" id="bSync" onclick="openM('syncM')">ربط المتاجر | Sync</button>
+      <button type="button" class="btn-g" onclick="openM('payM')"><span id="bPay">الدفع والطلب</span> (<span id="cnt">0</span>)</button>
+    </div>
+  </div>
+
+  <div class="box hero">
+    <div class="hero-t" id="tHero">منصة التسوق والشحن الدولي الشاملة</div>
+    <div class="hero-d" id="tDesc">شحن وتنسيق دفع عالمي إلى أمريكا، كندا، أوروبا، الخليج (الكويت وقطر)، آسيا، أفريقيا، وأمريكا الجنوبية.</div>
+    <div style="margin-top:8px"><input id="q" oninput="filterCards()" placeholder="بحث / Search..." style="width:100%;max-width:400px"></div>
+  </div>
+
+  <div class="box sec-bar">
+    <span class="gold" id="tSec" style="font-size:12.5px">المنتجات العالمية</span>
+    <span class="gold" id="pNum" style="font-size:11.5px">24</span>
+  </div>
+
+  <div class="grid" id="grid">
+    <div class="card"><div class="pic"><img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.style.display='none'"></div><div class="title p-title" data-ar="Smart Watch Ultra — ساعة ألترا الذكية" data-en="Smart Watch Ultra" data-fr="Montre Connectée Ultra" data-es="Reloj Inteligente Ultra" data-zh="Ultra 智能手表" data-he="שעון חכם אולטרה">Smart Watch Ultra — ساعة ألترا الذكية</div><div class="foot"><span class="price p" data-u="39">$39.00</span><button type="button" class="add" onclick="add('Smart Watch Ultra',39)">+ سلة</button></div></div>
+    <div class="card"><div class="pic"><img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.style.display='none'"></div><div class="title p-title" data-ar="DriveSync Smart Car Display — شاشة سيارة ذكية" data-en="DriveSync Smart Car Display" data-fr="Écran Auto Intelligent DriveSync" data-es="Pantalla Inteligente DriveSync" data-zh="DriveSync 智能车载屏" data-he="מסך רכב חכם DriveSync">DriveSync Smart Car Display — شاشة سيارة ذكية</div><div class="foot"><span class="price p" data-u="79">$79.00</span><button type="button" class="add" onclick="add('DriveSync Smart Car Display',79)">+ سلة</button></div></div>
+    <div class="card"><div class="pic"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.style.display='none'"></div><div class="title p-title" data-ar="Complete Setup Bundle — حزمة الإعداد الكاملة" data-en="Complete Setup Bundle" data-fr="Pack Configuration Complète" data-es="Paquete de Configuración Completo" data-zh="完整配置套装" data-he="חבילת ציוד מלאה">Complete Setup Bundle — حزمة الإعداد الكاملة</div><div class="foot"><span class="price p" data-u="119">$119.00</span><button type="button" class="add" onclick="add('Complete Setup Bundle',119)">+ سلة</button></div></div>
+    <div class="card"><div class="pic"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.style.display='none'"></div><div class="title p-title" data-ar="Portable Solar Power Station — محطة طاقة شمسية" data-en="Portable Solar Power Station" data-fr="Station Solaire Portable" data-es="Estación Solar Portátil" data-zh="便携式太阳能电站" data-he="תחנת כוח סולארית ניידת">Portable Solar Power Station — محطة طاقة شمسية</div><div class="foot"><span class="price p" data-u="149">$149.00</span><button type="button" class="add" onclick="add('Portable Solar Power Station',149)">+ سلة</button></div></div>
+    <div class="card"><div class="pic"><img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.style.display='none'"></div><div class="title p-title" data-ar="Magnetic Fast Charger — شاحن لاسلكي سريع" data-en="Magnetic Fast Charger" data-fr="Chargeur Rapide Magnétique" data-es="Cargador Rápido Magnético" data-zh="磁吸快充器" data-he="מטען מהיר מגנטי">Magnetic Fast Charger — شاحن لاسلكي سريع</div><div class="foot"><span class="price p" data-u="18">$18.00</span><button type="button" class="add" onclick="add('Magnetic Fast Charger',18)">+ سلة</button></div></div>
+    <div class="card"><div class="pic"><img src="https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.style.display='none'"></div><div class="title p-title" data-ar="Portable Car Vacuum — مكنسة سيارة لاسلكية" data-en="Portable Car Vacuum" data-fr="Aspirateur Auto Portable" data-es="Aspiradora Portátil para Auto" data-zh="便携式车载吸尘器" data-he="שואב אבק נייד לרכב">Portable Car Vacuum — مكنسة سيارة لاسلكية</div><div class="foot"><span class="price p" data-u="24">$24.00</span><button type="button" class="add" onclick="add('Portable Car Vacuum',24)">+ سلة</button></div></div>
+    <div class="card"><div class="pic"><img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.style.display='none'"></div><div class="title p-title" data-ar="Ultra Watch Strap — حزام ساعة ذكية" data-en="Ultra Watch Strap" data-fr="Bracelet Montre Ultra" data-es="Correa de Reloj Ultra" data-zh="Ultra 表带" data-he="רצועת שעון אולטרה">Ultra Watch Strap — حزام ساعة ذكية</div><div class="foot"><span class="price p" data-u="14">$14.00</span><button type="button" class="add" onclick="add('Ultra Watch Strap',14)">+ سلة</button></div></div>
+    <div class="card"><div class="pic"><img src="https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.style.display='none'"></div><div class="title p-title" data-ar="Portable USB Blender — خلاط عصير محمول" data-en="Portable USB Blender" data-fr="Mixeur USB Portable" data-es="Licuadora USB Portátil" data-zh="便携式 USB 榨汁机" data-he="בלנדר USB נייד">Portable USB Blender — خلاط عصير محمول</div><div class="foot"><span class="price p" data-u="21">$21.00</span><button type="button" class="add" onclick="add('Portable USB Blender',21)">+ سلة</button></div></div>
+    <div class="card"><div class="pic"><img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.style.display='none'"></div><div class="title p-title" data-ar="20000mAh Power Bank — بطارية متنقلة" data-en="20000mAh Power Bank" data-fr="Batterie Externe 20000mAh" data-es="Batería Portátil 20000mAh" data-zh="20000mAh 充电宝" data-he="סוללת גיבוי 20000mAh">20000mAh Power Bank — بطارية متنقلة</div><div class="foot"><span class="price p" data-u="32">$32.00</span><button type="button" class="add" onclick="add('20000mAh Power Bank',32)">+ سلة</button></div></div>
+    <div class="card"><div class="pic"><img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.style.display='none'"></div><div class="title p-title" data-ar="Digital Tire Inflator — منفاخ إطارات رقمي" data-en="Digital Tire Inflator" data-fr="Gonfleur Pneus Numérique" data-es="Inflador Digital de Neumáticos" data-zh="数字充气泵" data-he="משאבת ניפוח צמיגים דיגיטלית">Digital Tire Inflator — منفاخ إطارات رقمي</div><div class="foot"><span class="price p" data-u="29">$29.00</span><button type="button" class="add" onclick="add('Digital Tire Inflator',29)">+ سلة</button></div></div>
+    <div class="card"><div class="pic"><img src="https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.style.display='none'"></div><div class="title p-title" data-ar="MagSafe Car Mount — حامل سيارة مغناطيسي" data-en="MagSafe Car Mount" data-fr="Support Auto MagSafe" data-es="Soporte Magnético MagSafe" data-zh="MagSafe 车载支架" data-he="מעמד מגנטי לרכב MagSafe">MagSafe Car Mount — حامل سيارة مغناطيسي</div><div class="foot"><span class="price p" data-u="15">$15.00</span><button type="button" class="add" onclick="add('MagSafe Car Mount',15)">+ سلة</button></div></div>
+    <div class="card"><div class="pic"><img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.style.display='none'"></div><div class="title p-title" data-ar="ANC Wireless Earbuds — سماعات لاسلكية" data-en="ANC Wireless Earbuds" data-fr="Écouteurs Sans Fil ANC" data-es="Auriculares Inalámbricos ANC" data-zh="ANC 无线降噪耳机" data-he="אוזניות אלחוטיות ANC">ANC Wireless Earbuds — سماعات لاسلكية</div><div class="foot"><span class="price p" data-u="27">$27.00</span><button type="button" class="add" onclick="add('ANC Wireless Earbuds',27)">+ سلة</button></div></div>
+    <div class="card"><div class="pic"><img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.style.display='none'"></div><div class="title p-title" data-ar="Foldable Solar Panel 60W — لوح شمسي 60W" data-en="Foldable Solar Panel 60W" data-fr="Panneau Solaire Pliable 60W" data-es="Panel Solar Plegable 60W" data-zh="60W 折叠太阳能板" data-he="פאנל סולארי מתקפל 60W">Foldable Solar Panel 60W — لوح شمسي 60W</div><div class="foot"><span class="price p" data-u="89">$89.00</span><button type="button" class="add" onclick="add('Foldable Solar Panel 60W',89)">+ سلة</button></div></div>
+    <div class="card"><div class="pic"><img src="https://images.unsplash.com/photo-1615526675159-e248c3021d3f?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.style.display='none'"></div><div class="title p-title" data-ar="3-in-1 Wireless Charger — شحن 3 في 1" data-en="3-in-1 Wireless Charger" data-fr="Chargeur Sans Fil 3-en-1" data-es="Cargador Inalámbrico 3 en 1" data-zh="三合一无线充电器" data-he="מטען אלחוטי 3 ב-1">3-in-1 Wireless Charger — شحن 3 في 1</div><div class="foot"><span class="price p" data-u="26">$26.00</span><button type="button" class="add" onclick="add('3-in-1 Wireless Charger',26)">+ سلة</button></div></div>
+    <div class="card"><div class="pic"><img src="https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.style.display='none'"></div><div class="title p-title" data-ar="Electric Mini Chopper — قطاعة طعام" data-en="Electric Mini Chopper" data-fr="Mini Hachoir Électrique" data-es="Picadora Eléctrica Mini" data-zh="电动迷你绞肉机" data-he="קוצץ מזון חשמלי קטן">Electric Mini Chopper — قطاعة طعام</div><div class="foot"><span class="price p" data-u="19">$19.00</span><button type="button" class="add" onclick="add('Electric Mini Chopper',19)">+ سلة</button></div></div>
+    <div class="card"><div class="pic"><img src="https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.style.display='none'"></div><div class="title p-title" data-ar="Motion Sensor LED Strip — إضاءة حركة" data-en="Motion Sensor LED Strip" data-fr="Bande LED Détecteur Mouvement" data-es="Tira LED con Sensor de Movimiento" data-zh="人体感应 LED 灯带" data-he="פס LED חיישן תנועה">Motion Sensor LED Strip — إضاءة حركة</div><div class="foot"><span class="price p" data-u="13">$13.00</span><button type="button" class="add" onclick="add('Motion Sensor LED Strip',13)">+ سلة</button></div></div>
+    <div class="card"><div class="pic"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.style.display='none'"></div><div class="title p-title" data-ar="Handheld Steam Cleaner — منظف بخار" data-en="Handheld Steam Cleaner" data-fr="Nettoyeur Vapeur à Main" data-es="Limpiador a Vapor Portátil" data-zh="手持式蒸汽清洁机" data-he="מנקה אדים ידני">Handheld Steam Cleaner — منظف بخار</div><div class="foot"><span class="price p" data-u="35">$35.00</span><button type="button" class="add" onclick="add('Handheld Steam Cleaner',35)">+ سلة</button></div></div>
+    <div class="card"><div class="pic"><img src="https://images.unsplash.com/photo-1621607512214-68297480165e?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.style.display='none'"></div><div class="title p-title" data-ar="Mini Travel Trimmer — ماكينة سفر" data-en="Mini Travel Trimmer" data-fr="Tondeuse de Voyage Mini" data-es="Recortadora Mini de Viaje" data-zh="迷你旅行修剪器" data-he="מכונת קיצוץ לנסיעות">Mini Travel Trimmer — ماكينة سفر</div><div class="foot"><span class="price p" data-u="17">$17.00</span><button type="button" class="add" onclick="add('Mini Travel Trimmer',17)">+ سلة</button></div></div>
+    <div class="card"><div class="pic"><img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.style.display='none'"></div><div class="title p-title" data-ar="Sonic Facial Cleanser — منظف بشرة" data-en="Sonic Facial Cleanser" data-fr="Nettoyant Visage Sonique" data-es="Limpiador Facial Sónico" data-zh="声波洁面仪" data-he="מנקה פנים סוני">Sonic Facial Cleanser — منظف بشرة</div><div class="foot"><span class="price p" data-u="22">$22.00</span><button type="button" class="add" onclick="add('Sonic Facial Cleanser',22)">+ سلة</button></div></div>
+    <div class="card"><div class="pic"><img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.style.display='none'"></div><div class="title p-title" data-ar="Universal Travel Adapter — محول سفر" data-en="Universal Travel Adapter" data-fr="Adaptateur Voyage Universel" data-es="Adaptador Universal de Viaje" data-zh="全球通用旅行转换插头" data-he="מתאם נסיעות אוניברסלי">Universal Travel Adapter — محول سفر</div><div class="foot"><span class="price p" data-u="23">$23.00</span><button type="button" class="add" onclick="add('Universal Travel Adapter',23)">+ سلة</button></div></div>
+    <div class="card"><div class="pic"><img src="https://images.unsplash.com/photo-1565084888279-aca607ecce0c?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.style.display='none'"></div><div class="title p-title" data-ar="Digital Luggage Scale — ميزان حقائب" data-en="Digital Luggage Scale" data-fr="Balance Bagages Numérique" data-es="Báscula Digital de Equipaje" data-zh="电子行李秤" data-he="משקל דיגיטלי למזוודות">Digital Luggage Scale — ميزان حقائب</div><div class="foot"><span class="price p" data-u="12">$12.00</span><button type="button" class="add" onclick="add('Digital Luggage Scale',12)">+ سلة</button></div></div>
+    <div class="card"><div class="pic"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.style.display='none'"></div><div class="title p-title" data-ar="Executive Tech Pack — باقة تقنية" data-en="Executive Tech Pack" data-fr="Pack Tech Exécutif" data-es="Pack Tecnológico Ejecutivo" data-zh="商务科技套装" data-he="חבילה טכנולוגית למנהלים">Executive Tech Pack — باقة تقنية</div><div class="foot"><span class="price p" data-u="95">$95.00</span><button type="button" class="add" onclick="add('Executive Tech Pack',95)">+ سلة</button></div></div>
+    <div class="card"><div class="pic"><img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.style.display='none'"></div><div class="title p-title" data-ar="Off-Grid Power Kit — حزمة طاقة" data-en="Off-Grid Power Kit" data-fr="Kit Énergie Autonome" data-es="Kit de Energía Autónoma" data-zh="离网能源套装" data-he="ערכת אנרגיה עצמאית">Off-Grid Power Kit — حزمة طاقة</div><div class="foot"><span class="price p" data-u="185">$185.00</span><button type="button" class="add" onclick="add('Off-Grid Power Kit',185)">+ سلة</button></div></div>
+    <div class="card"><div class="pic"><img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.style.display='none'"></div><div class="title p-title" data-ar="HD Dual Dash Cam — كاميرا سيارة HD" data-en="HD Dual Dash Cam" data-fr="Double Caméra Embarquée HD" data-es="Cámara Dual HD para Auto" data-zh="高清双录行车记录仪" data-he="מצלמת דרך כפולה HD">HD Dual Dash Cam — كاميرا سيارة HD</div><div class="foot"><span class="price p" data-u="48">$48.00</span><button type="button" class="add" onclick="add('HD Dual Dash Cam',48)">+ سلة</button></div></div>
+  </div>
+
+  <div class="box">
+    <div class="gold" id="tPaySec" style="font-size:12.5px;margin-bottom:4px">بوابة الدفع والربط بالمتاجر العالمية</div>
+    <div class="muted" id="tBankak">• بنكك (Bankak): <strong style="color:#f8fafc">6283870</strong></div>
+    <div class="muted" id="tWallet">• محفظة المحاسب الذكي للدفع الخارجي</div>
+    <div class="muted" id="tGlobalPay">• دفع خارجي دولي وتنسيق الشحن</div>
+    <div class="links">
+      <a class="link" href="https://www.cjdropshipping.com/" target="_blank" rel="noopener">CJdropshipping</a>
+      <a class="link" href="https://www.aliexpress.com/" target="_blank" rel="noopener">AliExpress</a>
+      <a class="link" href="https://www.alibaba.com/" target="_blank" rel="noopener">Alibaba</a>
+      <a class="link" href="https://youcan.shop/" target="_blank" rel="noopener">YouCan</a>
+      <a class="link" href="https://www.amazon.com/" target="_blank" rel="noopener">Amazon</a>
+    </div>
+  </div>
+
+</div>
+
+<div class="modal" id="payM">
+  <div class="m-box">
+    <div class="row"><strong class="gold">بوابة الدفع وإتمام الطلب</strong><button type="button" class="btn" onclick="closeM('payM')">✕</button></div>
+    <div id="cartList"></div>
+    <div class="row"><strong class="gold">الإجمالي</strong><strong class="gold" id="tot">$0.00</strong></div>
+    <form onsubmit="submitOrder(event)">
+      <div class="field"><label>وسيلة الدفع</label>
+        <select id="pm">
+          <option>بنكك — Bankak (6283870)</option>
+          <option>محفظة المحاسب الذكي للدفع الخارجي</option>
+          <option>دفع خارجي دولي</option>
         </select>
+      </div>
+      <div class="field"><label>الاسم الكامل</label><input id="cn" required></div>
+      <div class="field"><label>الدولة والمدينة والعنوان</label><input id="ca" required></div>
+      <div class="field"><label>مرجع الدفع / التواصل</label><input id="cr" required></div>
+      <button type="submit" class="btn-g" style="width:100%;margin-top:10px">تأكيد الطلب</button>
+    </form>
+    <pre id="rec" style="display:none"></pre>
+  </div>
+</div>
+
+<div class="modal" id="syncM">
+  <div class="m-box">
+    <div class="row"><strong class="gold">ربط المتاجر العالمية و Webhook</strong><button type="button" class="btn" onclick="closeM('syncM')">✕</button></div>
+    <div class="field"><label>رابط Webhook (اختياري)</label><input id="wh" placeholder="https://example.com/webhook"></div>
+    <div class="field"><label>بيانات آخر طلب (JSON)</label><pre id="jsonOut">{}</pre></div>
+    <button type="button" class="btn" style="width:100%;margin-top:8px" onclick="sendWh()">إرسال JSON</button>
+    <div class="muted" id="whMsg" style="margin-top:6px"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const m={name:"متجر ميزان بهاء العالمي",short_name:"ميزان بهاء",start_url:"./",display:"standalone",background_color:"#0b1120",theme_color:"#0b1120"};
+  const el=document.getElementById("pwaManifest");
+  if(el)el.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/json"}));
+})();
+const R={USD:["$",1],SAR:["﷼",3.75],AED:["د.إ",3.67],EUR:["€",.92]};
+const T={
+ar:{dir:"rtl",brand:"متجر ميزان بهاء العالمي | Mizan Baha Global Store",hero:"منصة التسوق والشحن الدولي الشاملة",desc:"شحن وتنسيق دفع عالمي إلى أمريكا، كندا، أوروبا، الخليج (الكويت وقطر)، آسيا، أفريقيا، وأمريكا الجنوبية.",sec:"المنتجات العالمية",pay:"الدفع والطلب",sync:"ربط المتاجر | Sync",add:"+ سلة",paySec:"بوابة الدفع والربط بالمتاجر العالمية",bankak:'• بنكك (Bankak): <strong style="color:#f8fafc">6283870</strong>',wallet:"• محفظة المحاسب الذكي للدفع الخارجي",globalPay:"• دفع خارجي دولي وتنسيق الشحن"},
+en:{dir:"ltr",brand:"Mizan Baha Global Store",hero:"Global Shopping & International Shipping Platform",desc:"Worldwide shipping & payment coordination to USA, Canada, Europe, GCC (Kuwait & Qatar), Asia, Africa, and South America.",sec:"Global Products",pay:"Checkout",sync:"Global Sync",add:"+ Cart",paySec:"Payment Gateway & Global Stores Sync",bankak:'• Bankak: <strong style="color:#f8fafc">6283870</strong>',wallet:"• Smart Accountant Wallet for External Payment",globalPay:"• International Payment & Shipping Coordination"},
+fr:{dir:"ltr",brand:"Boutique Mondiale Mizan Baha",hero:"Plateforme Mondiale d'Achats et d'Expédition",desc:"Livraison internationale vers USA, Canada, Europe, Golfe (Koweït et Qatar), Asie, Afrique et Amérique du Sud.",sec:"Produits Mondiaux",pay:"Paiement",sync:"Sync Mondial",add:"+ Panier",paySec:"Passerelle de Paiement et Boutiques Mondiales",bankak:'• Bankak: <strong style="color:#f8fafc">6283870</strong>',wallet:"• Portefeuille Comptable Intelligent Paiement Externe",globalPay:"• Paiement International et Coordination d'Expédition"},
+es:{dir:"ltr",brand:"Tienda Global Mizan Baha",hero:"Plataforma Global de Compras y Envío",desc:"Envíos internacionales a EE. UU., Canadá, Europa, Golfo (Kuwait y Catar), Asia, África y Sudamérica.",sec:"Productos Globales",pay:"Pagar",sync:"Sync Global",add:"+ Carrito",paySec:"Pasarela de Pago y Sincronización Global",bankak:'• Bankak: <strong style="color:#f8fafc">6283870</strong>',wallet:"• Billetera Contador Inteligente Pago Externo",globalPay:"• Pago Internacional y Coordinación de Envío"},
+zh:{dir:"ltr",brand:"米赞·巴哈全球商店",hero:"全球购物与国际物流平台",desc:"支持美国、加拿大、欧洲、海湾地区（科威特和卡塔尔）、亚洲、非洲及南美洲。",sec:"全球商品",pay:"结算",sync:"全球同步",add:"+ 购物车",paySec:"支付网关与全球店铺同步",bankak:'• Bankak: <strong style="color:#f8fafc">6283870</strong>',wallet:"• 智能会计外部支付钱包",globalPay:"• 国际支付与物流协调"},
+he:{dir:"rtl",brand:"חנות מיזאן בהא העולמית",hero:"פלטפורמה עולמית לקניות ושילוח בינלאומי",desc:"שילוח לארה״ב, קנדה, אירופה, המפרץ (כווית וקטאר), אסיה, אפריקה ודרום אמריקה.",sec:"מוצרים עולמיים",pay:"לתשלום",sync:"סנכרון עולמי",add:"+ סל",paySec:"שער תשלום וסנכרון חנויות עולמי",bankak:'• Bankak: <strong style="color:#f8fafc">6283870</strong>',wallet:"• ארנק רואה חשבון חכם לתשלום חיצוני",globalPay:"• תשלום בינלאומי ותיאום שילוח"}
+};
+let cart=[],last=null;
+const $=id=>document.getElementById(id);
+const fmt=u=>{const[s,r]=R[$("curr").value]||R.USD;const v=(u*r).toFixed(2);return $("curr").value==="USD"?"$"+v:v+" "+s};
+function setLang(){
+  const l=$("lang").value,cfg=T[l]||T.en;
+  document.documentElement.lang=l;document.documentElement.dir=cfg.dir;
+  $("tBrand").textContent=cfg.brand;$("tHero").textContent=cfg.hero;$("tDesc").textContent=cfg.desc;
+  $("tSec").textContent=cfg.sec;$("bPay").textContent=cfg.pay;$("bSync").textContent=cfg.sync;
+  $("tPaySec").textContent=cfg.paySec;$("tBankak").innerHTML=cfg.bankak;
+  $("tWallet").textContent=cfg.wallet;$("tGlobalPay").textContent=cfg.globalPay;
+  document.querySelectorAll(".p-title").forEach(el=>{
+    if(el.dataset[l])el.textContent=el.dataset[l];
+  });
+  document.querySelectorAll(".add").forEach(b=>b.textContent=cfg.add);
+}
+function filterCards(){
+  const q=$("q").value.trim().toLowerCase();
+  let n=0;
+  document.querySelectorAll("#grid .card").forEach(c=>{
+    const ok=!q||c.textContent.toLowerCase().includes(q);
+    c.style.display=ok?"":"none";
+    if(ok)n++;
+  });
+  $("pNum").textContent=n;
+}
+function add(name,u){const f=cart.find(i=>i.name===name);if(f)f.q++;else cart.push({name,u,q:1});upd()}
+function chg(idx,d){if(!cart[idx])return;cart[idx].q+=d;if(cart[idx].q<=0)cart.splice(idx,1);upd()}
+function upd(){
+  document.querySelectorAll(".p").forEach(el=>el.textContent=fmt(Number(el.dataset.u)));
+  $("cnt").textContent=cart.reduce((a,b)=>a+b.q,0);
+  let sum=0;
+  $("cartList").innerHTML=cart.length?cart.map((i,idx)=>{sum+=i.u*i.q;return`<div class="row"><div><div>${i.name}</div><div class="muted">${fmt(i.u*i.q)}</div></div><div><button type="button" class="btn" onclick="chg(${idx},-1)">-</button> <span style="margin:0 4px">${i.q}</span> <button type="button" class="btn" onclick="chg(${idx},1)">+</button></div></div>`}).join(""):`<div class="muted" style="padding:8px 0">السلة فارغة</div>`;
+  $("tot").textContent=fmt(sum);
+}
+function openM(id){if(id==="syncM")$("jsonOut").textContent=JSON.stringify(last||{},null,2);$(id).classList.add("open")}
+function closeM(id){$(id).classList.remove("open")}
+function submitOrder(e){
+  e.preventDefault();if(!cart.length)return;
+  last={id:"MBG-"+Date.now(),bankak:"6283870",method:$("pm").value,currency:$("curr").value,customer:{name:$("cn").value,address:$("ca").value,ref:$("cr").value},items:cart};
+  cart=[];upd();e.target.reset();$("rec").style.display="block";$("rec").textContent=JSON.stringify(last,null,2);
+}
+async function sendWh(){
+  const u=$("wh").value.trim();if(!u||!last){$("whMsg").textContent="أدخل رابط Webhook وتأكد من وجود طلب.";return}
+  try{await fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(last)});$("whMsg").textContent="تم الإرسال."}catch(e){$("whMsg").textContent="تعذر الإرسال المباشر (تحقق من الرابط)."}
+}
+upd();
+</script>
+</body>
+</html>
+      </select>
 
         <select id="currencySelect" aria-label="Currency">
           <option value="USD" data-rate="1" data-symbol="$">USD ($)</option>
