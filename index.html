@@ -1,476 +1,600 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head> <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script> <script src="order.js" defer></script>
-  <meta charset="UTF-8" /><meta name="google-site-verification" content="OtJ7m4SuJTFNH1Fa-AJuTfOUakQ8LzdbLxsm98Dp62o" />
+<head>
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>متجر ميزان بهاء العالمي | Mizan Baha Global Store</title>
+  <title id="pageTitle">ميزان المحاسب الذكي — متجر عالمي للمنتجات الرقمية</title>
+  <meta name="theme-color" content="#0b0f17" />
   <style>
-    :root {
-      --bg: #070c18;
-      --surface: #0d1526;
-      --card: #121f38;
-      --card-2: #172848;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --gold: #f59e0b;
-      --gold-2: #fbbf24;
-      --green: #10b981;
-      --green-dark: #059669;
-      --blue: #2563eb;
-      --blue-dark: #1d4ed8;
-      --teal: #0d9488;
-      --red: #ef4444;
-      --border: rgba(148, 163, 184, 0.22);
+    :root{
+      --bg:#0b0f17;--surface:#111726;--card:#151d2e;
+      --gold:#d4af37;--gold2:#f5df8a;--emerald:#10b981;
+      --text:#f8fafc;--muted:#94a3b8;--border:rgba(212,175,55,.28);
     }
-
-    * {
-      box-sizing: border-box;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-    }
-
-    body {
-      margin: 0;
-      background: radial-gradient(circle at top, #111e38 0%, var(--bg) 68%);
-      color: var(--text);
-      line-height: 1.65;
-      padding-bottom: 56px;
-    }
-
-    .ltr-text {
-      direction: ltr;
-      unicode-bidi: isolate;
-      text-align: left;
-    }
-
-    header {
-      background: rgba(9, 15, 28, 0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      padding: 12px 16px;
-    }
-
-    .header-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .logo-m {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--gold-2), var(--gold));
-      color: #0b1120;
-      font-weight: 900;
-      font-size: 1.45rem;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .title-ar {
-      margin: 0;
-      font-size: 1.15rem;
-      font-weight: 900;
-    }
-
-    .title-en {
-      margin: 1px 0;
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--gold-2);
-    }
-
-    .founder-text {
-      margin: 2px 0 0;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      font-weight: 600;
-    }
-
-    .header-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    select, input {
-      width: 100%;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 13px;
-      font-size: 0.95rem;
-    }
-
-    .header-controls select {
-      width: auto;
-      padding: 8px 11px;
-    }
-
-    button {
-      border: none;
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 0.95rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
-    }
-
-    button:active {
-      transform: scale(0.98);
-    }
-
-    .btn-green {
-      background: var(--green);
-      color: #04130d;
-    }
-
-    .btn-green:hover {
-      background: var(--green-dark);
-      color: #ffffff;
-    }
-
-    .btn-blue {
-      background: var(--blue);
-      color: #ffffff;
-    }
-
-    .btn-blue:hover {
-      background: var(--blue-dark);
-    }
-
-    .btn-gold {
-      background: var(--gold);
-      color: #0b1120;
-    }
-
-    .btn-teal {
-      background: var(--teal);
-      color: #ffffff;
-    }
-
-    .btn-dark {
-      background: #283548;
-      color: #f8fafc;
-    }
-
-    .btn-red {
-      background: var(--red);
-      color: #ffffff;
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: 20px auto;
-      padding: 0 16px;
-    }
-
-    .hero-panel {
-      background: linear-gradient(160deg, var(--card) 0%, var(--card-2) 100%);
-      border: 1px solid rgba(251, 191, 36, 0.25);
-      border-radius: 22px;
-      padding: 24px 18px;
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .hero-panel h1 {
-      margin: 0 0 6px;
-      font-size: clamp(1.35rem, 3vw, 2rem);
-      color: var(--gold-2);
-      font-weight: 900;
-    }
-
-    .hero-panel h2 {
-      margin: 0 0 12px;
-      font-size: clamp(1.05rem, 2.2vw, 1.35rem);
-      color: var(--text);
-      font-weight: 800;
-    }
-
-    .hero-founder {
-      margin: 0 0 12px;
-      color: var(--gold-2);
-      font-weight: 700;
-      font-size: 0.96rem;
-    }
-
-    .hero-p-ar {
-      max-width: 820px;
-      margin: 0 auto 8px;
-      color: #e2e8f0;
-      font-size: 0.96rem;
-    }
-
-    .hero-p-en {
-      max-width: 820px;
-      margin: 0 auto 18px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .pills-col {
-      max-width: 440px;
-      margin: 0 auto 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .pill-item {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-
-    .section-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 22px;
-    }
-
-    .section-head {
-      border-right: 4px solid var(--gold);
-      padding-right: 12px;
-      margin-bottom: 16px;
-    }
-
-    .section-head h2 {
-      margin: 0;
-      font-size: 1.22rem;
-      font-weight: 900;
-    }
-
-    .section-head .en-sub {
-      margin: 2px 0 0;
-      color: var(--gold-2);
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .gateway-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-
-    .gateway-card:last-child {
-      margin-bottom: 0;
-    }
-
-    .gateway-title-ar {
-      margin: 0;
-      color: var(--gold-2);
-      font-size: 1.08rem;
-      font-weight: 800;
-    }
-
-    .gateway-title-en {
-      margin: 2px 0 10px;
-      color: var(--gold-2);
-      font-size: 0.96rem;
-      font-weight: 700;
-    }
-
-    .gateway-desc-ar {
-      margin: 0 0 4px;
-      color: #e2e8f0;
-      font-size: 0.92rem;
-    }
-
-    .gateway-desc-en {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .product-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-
-    .product-card:last-child {
-      margin-bottom: 0;
-    }
-
-    .product-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .price-pill {
-      background: rgba(16, 185, 129, 0.16);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      border-radius: 12px;
-      padding: 6px 14px;
-      font-weight: 900;
-      font-size: 1.05rem;
-    }
-
-    .cat-pill {
-      background: rgba(245, 158, 11, 0.14);
-      color: var(--gold-2);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      border-radius: 12px;
-      padding: 6px 12px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .prod-name-ar {
-      margin: 0;
-      font-size: 1.18rem;
-      font-weight: 900;
-    }
-
-    .prod-name-en {
-      margin: 2px 0 10px;
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: #e2e8f0;
-    }
-
-    .prod-desc-ar {
-      margin: 0 0 4px;
-      color: #cbd5e1;
-      font-size: 0.92rem;
-    }
-
-    .prod-desc-en {
-      margin: 0 0 16px;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .order-modal-box {
-      background: var(--card);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      border-radius: 20px;
-      padding: 20px;
-    }
-
-    .modal-header-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-    }
-
-    .close-x {
-      width: 38px;
-      height: 38px;
-      padding: 0;
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 1.1rem;
-      flex-shrink: 0;
-    }
-
-    .field-group {
-      margin-bottom: 14px;
-    }
-
-    .field-label {
-      display: block;
-      margin-bottom: 6px;
-      font-weight: 800;
-      font-size: 0.94rem;
-    }
-
-    .actions-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .bankak-reveal {
-      background: rgba(13, 148, 136, 0.16);
-      border: 1px solid rgba(45, 212, 191, 0.45);
-      border-radius: 14px;
-      padding: 14px;
-      margin-top: 14px;
-      line-height: 1.85;
-    }
-
-    .summary-output {
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      border-radius: 14px;
-      padding: 14px;
-      margin-top: 14px;
-      white-space: pre-line;
-      font-size: 0.9rem;
-    }
-
-    .history-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .muted {
-      color: var(--muted);
-    }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+    body{background:var(--bg);color:var(--text);min-height:100vh;padding:18px;display:flex;justify-content:center;align-items:center}
+    .box{width:100%;max-width:640px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+    .top-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .tag{display:inline-block;background:rgba(16,185,129,.16);color:#6ee7b7;border:1px solid rgba(16,185,129,.35);padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700}
+    .net-pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid var(--border);background:var(--surface);color:var(--gold2)}
+    .net-pill.offline{background:rgba(220,38,38,.2);color:#fca5a5;border-color:rgba(220,38,38,.45)}
+    .selectors{display:flex;gap:8px;flex-wrap:wrap}
+    select,input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px}
+    .selectors select{width:auto;min-width:130px;padding:8px 10px;font-size:13px}
+    h1{font-size:24px;color:var(--gold2);margin-bottom:6px}
+    .desc{color:var(--muted);font-size:13.5px;line-height:1.65;margin-bottom:14px}
+    .global-card{background:linear-gradient(145deg,rgba(212,175,55,.12),rgba(17,23,38,.95));border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:16px;margin-bottom:14px}
+    .price-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .price{font-size:28px;font-weight:900;color:var(--gold2)}
+    .methods{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+    .m-chip{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(11,15,23,.7);border:1px solid var(--border);color:var(--gold2)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+    @media (max-width:540px){.grid{grid-template-columns:1fr}}
+    label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+    .field{margin-bottom:10px}
+    .btn{display:block;width:100%;text-align:center;text-decoration:none;border:none;border-radius:12px;padding:12px 15px;font-weight:800;font-size:14px;cursor:pointer;margin-bottom:9px}
+    .btn:disabled{opacity:.65;cursor:not-allowed}
+    .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0b0f17}
+    .btn-em{background:var(--emerald);color:#052e16}
+    .btn-ghost{background:var(--surface);color:var(--gold2);border:1px solid var(--border)}
+    .btn-danger{background:rgba(127,29,29,.45);color:#fecaca;border:1px solid rgba(248,113,113,.35)}
+    .brief-box{display:none;margin-top:10px;background:#0b0f17;border:1px solid var(--gold);border-radius:12px;padding:13px;font-size:12.5px;line-height:1.7}
+    .brief-box.open{display:block}
+    .brief-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;color:var(--gold2);font-weight:800}
+    pre.brief-text{white-space:pre-wrap;word-break:break-word;color:var(--text);font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+    .local{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:13px;margin-top:10px;font-size:13px}
+    .acc-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted);margin-top:6px}
+    .copy-btn{padding:4px 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--gold2);font-size:11px;font-weight:700;cursor:pointer}
+    .msg{margin-top:8px;font-size:13px;min-height:20px;line-height:1.5}
+    .orders-panel{display:none;margin-top:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;font-size:12px}
+    .orders-panel.open{display:block}
+    .order-item{border-bottom:1px solid rgba(255,255,255,.08);padding:8px 0}
+    .order-item:last-child{border-bottom:none}
+    .row-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+    .row-actions .btn{margin-bottom:0}
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="brand-box">
-        <div class="logo-m">M</div>
-        <div>
-          <p class="title-ar">متجر ميزان بهاء العالمي</p>
-          <p class="title-en ltr-text">Mizan Baha Global Store</p>
-          <p class="founder-text">المؤسس: د. بهاء الدين علي زايد | <span class="ltr-text">Founder: Dr. Baha Eldien Ali Zayed</span></p>
+  <div class="box">
+    <div class="top">
+      <div class="top-left">
+        <span id="txtTag" class="tag">منتج رقمي • تسليم فوري</span>
+        <span id="netPill" class="net-pill">ONLINE</span>
+      </div>
+      <div class="selectors">
+        <select id="langSelect" aria-label="Language">
+          <option value="ar">العربية (AR)</option>
+          <option value="en">English (EN)</option>
+          <option value="fr">Français (FR)</option>
+          <option value="es">Español (ES)</option>
+          <option value="zh">中文 (ZH)</option>
+          <option value="he">עברית (HE)</option>
+          <option value="it">Italiano (IT)</option>
+          <option value="sw">Kiswahili (SW)</option>
+        </select>
+        <select id="currSelect" aria-label="Currency">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="SAR">SAR</option>
+          <option value="AED">AED</option>
+          <option value="SDG">SDG</option>
+        </select>
+      </div>
+    </div>
+
+    <h1 id="txtTitle">ميزان المحاسب الذكي للمغترب (نسخة كاملة)</h1>
+    <p id="txtDesc" class="desc">منتج رقمي واحد: تطبيق PWA يعمل بدون إنترنت لإدارة المصروفات، الأهداف الادخارية، وتحويل العملات.</p>
+
+    <div class="global-card">
+      <div class="price-row">
+        <span id="txtPriceLabel">السعر العالمي</span>
+        <span id="priceDisplay" class="price">$17.00</span>
+      </div>
+      <div class="methods">
+        <span class="m-chip">Global Orders</span>
+        <span class="m-chip">Email Dispatch</span>
+        <span class="m-chip">Offline Log</span>
+        <span class="m-chip">Instant Copy</span>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label id="lblName" for="buyerName">الاسم الكامل</label>
+          <input id="buyerName" type="text" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label id="lblEmail" for="buyerEmail">البريد الإلكتروني</label>
+          <input id="buyerEmail" type="email" autocomplete="email" />
+        </div>
+        <div class="field">
+          <label id="lblCountry" for="buyerCountry">الدولة</label>
+          <input id="buyerCountry" type="text" autocomplete="country-name" />
+        </div>
+        <div class="field">
+          <label id="lblCity" for="buyerCity">المدينة</label>
+          <input id="buyerCity" type="text" autocomplete="address-level2" />
         </div>
       </div>
 
-      <div class="header-controls">
-        <select id="langSelect" aria-label="Language">
-          <option value="ar">العربية + English (AR/EN)</option>
-          <option value="en">English + العربية (EN/AR)</option>
-        </select>
+      <button id="globalPayBtn" class="btn btn-gold" type="button">طلب شراء دولي وتأكيد ($17.00)</button>
+
+      <div id="briefBox" class="brief-box">
+        <div class="brief-head">
+          <span id="briefTitle">ملخص طلب العميل الخارجي</span>
+          <button id="copyBriefBtn" class="copy-btn" type="button">نسخ الملخص</button>
+        </div>
+        <pre id="briefText" class="brief-text"></pre>
+      </div>
+    </div>
+
+    <div class="local">
+      <strong id="txtLocalTitle">خيار إضافي: تحويل محلي (بنك النيل)</strong>
+      <div class="acc-line">
+        <span><span id="lblBank">بنك النيل</span>: <strong id="bankAcc" style="color:var(--gold2)">62501847</strong></span>
+        <button id="copyAccBtn" class="copy-btn" type="button">نسخ الحساب</button>
+      </div>
+      <div class="field" style="margin-top:8px;margin-bottom:8px">
+        <input id="trxInput" type="text" />
+      </div>
+      <button id="confirmLocalBtn" class="btn btn-em" type="button">تأكيد الطلب وفتح التحميل</button>
+    </div>
+
+    <div class="row-actions">
+      <button id="ordersBtn" class="btn btn-ghost" type="button">سجل الطلبات</button>
+      <button id="copySummaryBtn" class="btn btn-ghost" type="button">نسخ آخر طلب</button>
+      <button id="exportBtn" class="btn btn-ghost" type="button">تصدير JSON</button>
+      <button id="clearBtn" class="btn btn-danger" type="button">مسح السجل</button>
+    </div>
+
+    <div id="msg" class="msg"></div>
+
+    <div id="ordersPanel" class="orders-panel">
+      <div id="ordersList"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const CONFIG = {
+        orderEmail: "dbahaali709@gmail.com",
+        webhookUrl: "",
+        downloadUrl: "https://dbahaali709-dev.github.io/mizan-store/",
+        basePriceUSD: 17,
+        bankNameAr: "بنك النيل",
+        bankAccount: "62501847"
+      };
+
+      const RATES = {
+        USD: { rate: 1, symbol: "$", prefix: true, dec: 2 },
+        EUR: { rate: 0.92, symbol: "€", prefix: true, dec: 2 },
+        SAR: { rate: 3.75, symbol: " SAR", prefix: false, dec: 2 },
+        AED: { rate: 3.67, symbol: " AED", prefix: false, dec: 2 },
+        SDG: { rate: 2500, symbol: " SDG", prefix: false, dec: 0 }
+      };
+
+      const I18N = {
+        ar: {
+          dir:"rtl", pageTitle:"ميزان المحاسب الذكي — متجر عالمي للمنتجات الرقمية",
+          tag:"منتج رقمي • تسليم فوري", online:"متصل", offline:"بدون إنترنت",
+          title:"ميزان المحاسب الذكي للمغترب (نسخة كاملة)",
+          desc:"منتج رقمي واحد: تطبيق PWA يعمل بدون إنترنت لإدارة المصروفات، الأهداف الادخارية، وتحويل العملات.",
+          priceLabel:"السعر العالمي", nameLabel:"الاسم الكامل", emailLabel:"البريد الإلكتروني",
+          countryLabel:"الدولة", cityLabel:"المدينة",
+          namePh:"مثال: بهاء الدين علي زايد", emailPh:"name@example.com", countryPh:"السودان / السعودية / تركيا...", cityPh:"المدينة",
+          payGlobal:"طلب شراء دولي وتأكيد", briefTitle:"ملخص طلب العميل الخارجي", copyBrief:"نسخ الملخص",
+          localTitle:"خيار إضافي: تحويل محلي (بنك النيل)",
+          bankLabel:"بنك النيل", copyBtn:"نسخ الحساب", copied:"تم نسخ رقم حساب بنك النيل",
+          trxPh:"أدخل رقم إشعار التحويل هنا",
+          confirmLocal:"تأكيد الطلب وفتح التحميل", ordersBtn:"سجل الطلبات", copySummaryBtn:"نسخ آخر طلب", exportBtn:"تصدير JSON", clearBtn:"مسح السجل",
+          needInfo:"يرجى إدخال الاسم وبريد إلكتروني صحيح والدولة.",
+          needTrx:"اكتب رقم إشعار التحويل أولاً.",
+          savedSent:"تم عرض طلب العميل الخارجي وحفظه وإرساله إلى dbahaali709@gmail.com.",
+          savedOffline:"تم عرض طلب العميل الخارجي وحفظه محلياً (سيُرسل عند توفر الإنترنت).",
+          noOrders:"لا توجد طلبات محفوظة بعد.",
+          copiedOrder:"تم نسخ ملخص آخر طلب.",
+          cleared:"تم مسح سجل الطلبات المحلي."
+        },
+        en: {
+          dir:"ltr", pageTitle:"Mizan Smart Accountant — Global Digital Store",
+          tag:"Digital Product • Instant Delivery", online:"ONLINE", offline:"OFFLINE",
+          title:"Mizan Smart Accountant for Expats (Full Edition)",
+          desc:"Single digital product: offline-capable PWA for expenses, savings goals, and multi-currency tracking.",
+          priceLabel:"Global Price", nameLabel:"Full Name", emailLabel:"Email",
+          countryLabel:"Country", cityLabel:"City",
+          namePh:"Full name", emailPh:"name@example.com", countryPh:"Country", cityPh:"City",
+          payGlobal:"International Order & Confirm", briefTitle:"Foreign Client Order Summary", copyBrief:"Copy Summary",
+          localTitle:"Optional: Local Transfer (Nile Bank)",
+          bankLabel:"Nile Bank", copyBtn:"Copy Account", copied:"Nile Bank account copied",
+          trxPh:"Enter transfer receipt number",
+          confirmLocal:"Confirm Order & Open Download", ordersBtn:"Orders Log", copySummaryBtn:"Copy Latest", exportBtn:"Export JSON", clearBtn:"Clear Log",
+          needInfo:"Please enter name, valid email, and country.",
+          needTrx:"Please enter the transfer reference first.",
+          savedSent:"Client request displayed, saved, and sent to dbahaali709@gmail.com.",
+          savedOffline:"Client request displayed and saved locally (will sync when online).",
+          noOrders:"No saved orders yet.",
+          copiedOrder:"Latest order summary copied.",
+          cleared:"Local orders log cleared."
+        },
+        fr: {
+          dir:"ltr", pageTitle:"Mizan Smart Accountant — Boutique numérique mondiale",
+          tag:"Produit numérique • Livraison instantanée", online:"EN LIGNE", offline:"HORS LIGNE",
+          title:"Mizan Smart Accountant (Édition Complète)",
+          desc:"Produit numérique unique : PWA hors ligne pour dépenses, épargne et devises.",
+          priceLabel:"Prix mondial", nameLabel:"Nom complet", emailLabel:"E-mail",
+          countryLabel:"Pays", cityLabel:"Ville",
+          namePh:"Nom complet", emailPh:"nom@exemple.com", countryPh:"Pays", cityPh:"Ville",
+          payGlobal:"Demande internationale et confirmation", briefTitle:"Résumé de la commande client", copyBrief:"Copier",
+          localTitle:"Option : Transfert local (Nile Bank)",
+          bankLabel:"Nile Bank", copyBtn:"Copier", copied:"Compte copié",
+          trxPh:"Numéro de reçu",
+          confirmLocal:"Confirmer et télécharger", ordersBtn:"Commandes", copySummaryBtn:"Copier dernier", exportBtn:"Exporter JSON", clearBtn:"Effacer",
+          needInfo:"Veuillez saisir nom, e-mail valide et pays.", needTrx:"Entrez la référence du transfert.",
+          savedSent:"Commande affichée, enregistrée et envoyée.", savedOffline:"Commande affichée et enregistrée hors ligne.",
+          noOrders:"Aucune commande enregistrée.", copiedOrder:"Résumé copié.", cleared:"Journal effacé."
+        },
+        es: {
+          dir:"ltr", pageTitle:"Mizan Smart Accountant — Tienda digital global",
+          tag:"Producto digital • Entrega inmediata", online:"EN LÍNEA", offline:"SIN CONEXIÓN",
+          title:"Mizan Smart Accountant (Edición Completa)",
+          desc:"Producto digital único: PWA sin conexión para gastos, metas de ahorro y divisas.",
+          priceLabel:"Precio global", nameLabel:"Nombre completo", emailLabel:"Correo electrónico",
+          countryLabel:"País", cityLabel:"Ciudad",
+          namePh:"Nombre completo", emailPh:"correo@ejemplo.com", countryPh:"País", cityPh:"Ciudad",
+          payGlobal:"Solicitud internacional y confirmar", briefTitle:"Resumen del pedido del cliente", copyBrief:"Copiar",
+          localTitle:"Opcional: Transferencia local (Nile Bank)",
+          bankLabel:"Nile Bank", copyBtn:"Copiar", copied:"Cuenta copiada",
+          trxPh:"Número de comprobante",
+          confirmLocal:"Confirmar y descargar", ordersBtn:"Pedidos", copySummaryBtn:"Copiar último", exportBtn:"Exportar JSON", clearBtn:"Borrar",
+          needInfo:"Ingresa nombre, correo válido y país.", needTrx:"Ingresa el número de transferencia.",
+          savedSent:"Pedido mostrado, guardado y enviado.", savedOffline:"Pedido mostrado y guardado sin conexión.",
+          noOrders:"Sin pedidos guardados.", copiedOrder:"Resumen copiado.", cleared:"Registro borrado."
+        },
+        zh: {
+          dir:"ltr", pageTitle:"Mizan 智能会计 — 全球数字商店",
+          tag:"数字产品 • 即时交付", online:"在线", offline:"离线",
+          title:"Mizan 智能会计（完整版）",
+          desc:"单一数字产品：支持离线的 PWA，用于记账、储蓄目标与多币种换算。",
+          priceLabel:"全球价格", nameLabel:"姓名", emailLabel:"电子邮箱",
+          countryLabel:"国家", cityLabel:"城市",
+          namePh:"请输入姓名", emailPh:"name@example.com", countryPh:"国家", cityPh:"城市",
+          payGlobal:"国际订单并确认", briefTitle:"海外客户订单摘要", copyBrief:"复制摘要",
+          localTitle:"可选：本地转账 (Nile Bank)",
+          bankLabel:"Nile Bank", copyBtn:"复制账号", copied:"账号已复制",
+          trxPh:"输入转账凭证号",
+          confirmLocal:"确认订单并下载", ordersBtn:"订单记录", copySummaryBtn:"复制最新", exportBtn:"导出 JSON", clearBtn:"清空记录",
+          needInfo:"请填写姓名、有效邮箱和国家。", needTrx:"请先输入转账凭证号。",
+          savedSent:"订单已显示、保存并发送。", savedOffline:"订单已显示并离线保存。",
+          noOrders:"暂无订单。", copiedOrder:"已复制最新订单摘要。", cleared:"已清空本地订单记录。"
+        },
+        he: {
+          dir:"rtl", pageTitle:"Mizan Smart Accountant — חנות דיגיטלית עולמית",
+          tag:"מוצר דיגיטלי • מסירה מיידית", online:"מחובר", offline:"לא מקוון",
+          title:"Mizan Smart Accountant (מהדורה מלאה)",
+          desc:"מוצר דיגיטלי יחיד: PWA לא מקוונת להוצאות, יעדי חיסכון והמרת מטבעות.",
+          priceLabel:"מחיר עולמי", nameLabel:"שם מלא", emailLabel:"אימייל",
+          countryLabel:"מדינה", cityLabel:"עיר",
+          namePh:"שם מלא", emailPh:"name@example.com", countryPh:"מדינה", cityPh:"עיר",
+          payGlobal:"בקשה בינלאומית ואישור", briefTitle:"סיכום הזמנת לקוח חו״ל", copyBrief:"העתק סיכום",
+          localTitle:"אופציונלי: העברה מקומית (Nile Bank)",
+          bankLabel:"Nile Bank", copyBtn:"העתק", copied:"החשבון הועתק",
+          trxPh:"מספר אסמכתא",
+          confirmLocal:"אישור והורדה", ordersBtn:"הזמנות", copySummaryBtn:"העתק אחרון", exportBtn:"ייצוא JSON", clearBtn:"נקה יומן",
+          needInfo:"נא למלא שם, אימייל תקין ומדינה.", needTrx:"נא להזין מספר אסמכתא.",
+          savedSent:"ההזמנה הוצגה, נשמרה ונשלחה.", savedOffline:"ההזמנה הוצגה ונשמרה מקומית.",
+          noOrders:"אין הזמנות שמורות.", copiedOrder:"סיכום ההזמנה הועתק.", cleared:"היומן נוקה."
+        },
+        it: {
+          dir:"ltr", pageTitle:"Mizan Smart Accountant — Store digitale globale",
+          tag:"Prodotto digitale • Consegna immediata", online:"ONLINE", offline:"OFFLINE",
+          title:"Mizan Smart Accountant (Edizione Completa)",
+          desc:"Singolo prodotto digitale: PWA offline per spese, obiettivi di risparmio e valute.",
+          priceLabel:"Prezzo globale", nameLabel:"Nome completo", emailLabel:"Email",
+          countryLabel:"Paese", cityLabel:"Città",
+          namePh:"Nome completo", emailPh:"nome@esempio.com", countryPh:"Paese", cityPh:"Città",
+          payGlobal:"Richiesta globale e conferma", briefTitle:"Riepilogo ordine cliente estero", copyBrief:"Copia",
+          localTitle:"Opzionale: Bonifico locale (Nile Bank)",
+          bankLabel:"Nile Bank", copyBtn:"Copia", copied:"Conto copiato",
+          trxPh:"Numero ricevuta",
+          confirmLocal:"Conferma e scarica", ordersBtn:"Ordini", copySummaryBtn:"Copia ultimo", exportBtn:"Esporta JSON", clearBtn:"Svuota",
+          needInfo:"Inserisci nome, email valida e paese.", needTrx:"Inserisci il riferimento.",
+          savedSent:"Ordine mostrato, salvato e inviato.", savedOffline:"Ordine mostrato e salvato offline.",
+          noOrders:"Nessun ordine salvato.", copiedOrder:"Riepilogo copiato.", cleared:"Registro svuotato."
+        },
+        sw: {
+          dir:"ltr", pageTitle:"Mizan Smart Accountant — Duka la Kimataifa",
+          tag:"Bidhaa ya Kidijitali • Uwasilishaji wa Papo Hapo", online:"MTANDAONI", offline:"NJE YA MTANDAO",
+          title:"Mizan Smart Accountant (Toleo Kamili)",
+          desc:"Bidhaa moja ya kidijitali: PWA ya nje ya mtandao kwa matumizi, akiba na sarafu.",
+          priceLabel:"Bei ya Kimataifa", nameLabel:"Jina kamili", emailLabel:"Barua pepe",
+          countryLabel:"Nchi", cityLabel:"Mji",
+          namePh:"Jina kamili", emailPh:"jina@mfano.com", countryPh:"Nchi", cityPh:"Mji",
+          payGlobal:"Ombi la Kimataifa na Thibitisho", briefTitle:"Muhtasari wa Oda ya Mteja", copyBrief:"Nakili",
+          localTitle:"Hiari: Uhamisho wa Ndani (Nile Bank)",
+          bankLabel:"Nile Bank", copyBtn:"Nakili", copied:"Akaunti imenakiliwa",
+          trxPh:"Namba ya muamala",
+          confirmLocal:"Thibitisha na Pakua", ordersBtn:"Oda", copySummaryBtn:"Nakili ya mwisho", exportBtn:"Hamisha JSON", clearBtn:"Futa",
+          needInfo:"Weka jina, barua pepe sahihi na nchi.", needTrx:"Weka namba ya muamala.",
+          savedSent:"Oda imeonyeshwa, imehifadhiwa na kutumwa.", savedOffline:"Oda imeonyeshwa na kuhifadhiwa nje ya mtandao.",
+          noOrders:"Hakuna oda zilizohifadhiwa.", copiedOrder:"Muhtasari umenakiliwa.", cleared:"Rekodi imefutwa."
+        }
+      };
+
+      const memoryStore = { orders: [], lang: "ar", curr: "USD" };
+      const langSelect = document.getElementById("langSelect");
+      const currSelect = document.getElementById("currSelect");
+      const msgEl = document.getElementById("msg");
+      const netPill = document.getElementById("netPill");
+      const briefBox = document.getElementById("briefBox");
+      const briefText = document.getElementById("briefText");
+      document.getElementById("bankAcc").textContent = CONFIG.bankAccount;
+
+      function safeGet(key, fallback) {
+        try { const v = localStorage.getItem(key); return v !== null ? v : fallback; }
+        catch (_) { return key === "mizan_pay_lang" ? memoryStore.lang : key === "mizan_pay_curr" ? memoryStore.curr : fallback; }
+      }
+      function safeSet(key, val) {
+        try { localStorage.setItem(key, val); }
+        catch (_) {
+          if (key === "mizan_pay_lang") memoryStore.lang = val;
+          if (key === "mizan_pay_curr") memoryStore.curr = val;
+        }
+      }
+
+      function formatPrice(code) {
+        const r = RATES[code] || RATES.USD;
+        const val = (CONFIG.basePriceUSD * r.rate).toFixed(r.dec);
+        return r.prefix ? `${r.symbol}${val}` : `${val}${r.symbol}`;
+      }
+
+      function applyCurrency(code) {
+        const r = RATES[code] ? code : "USD";
+        currSelect.value = r;
+        const d = I18N[langSelect.value] || I18N.ar;
+        const formatted = formatPrice(r);
+        document.getElementById("priceDisplay").textContent = formatted;
+        document.getElementById("globalPayBtn").textContent = `${d.payGlobal} (${formatted})`;
+        safeSet("mizan_pay_curr", r);
+      }
+
+      function syncNetPill() {
+        const d = I18N[langSelect.value] || I18N.ar;
+        const online = navigator.onLine;
+        netPill.textContent = online ? d.online : d.offline;
+        netPill.classList.toggle("offline", !online);
+      }
+
+      function applyLang(code) {
+        const d = I18N[code] || I18N.ar;
+        document.documentElement.lang = code;
+        document.documentElement.dir = d.dir;
+        document.title = d.pageTitle;
+        document.getElementById("txtTag").textContent = d.tag;
+        document.getElementById("txtTitle").textContent = d.title;
+        document.getElementById("txtDesc").textContent = d.desc;
+        document.getElementById("txtPriceLabel").textContent = d.priceLabel;
+        document.getElementById("lblName").textContent = d.nameLabel;
+        document.getElementById("lblEmail").textContent = d.emailLabel;
+        document.getElementById("lblCountry").textContent = d.countryLabel;
+        document.getElementById("lblCity").textContent = d.cityLabel;
+        document.getElementById("buyerName").placeholder = d.namePh;
+        document.getElementById("buyerEmail").placeholder = d.emailPh;
+        document.getElementById("buyerCountry").placeholder = d.countryPh;
+        document.getElementById("buyerCity").placeholder = d.cityPh;
+        document.getElementById("briefTitle").textContent = d.briefTitle;
+        document.getElementById("copyBriefBtn").textContent = d.copyBrief;
+        document.getElementById("txtLocalTitle").textContent = d.localTitle;
+        document.getElementById("lblBank").textContent = d.bankLabel;
+        document.getElementById("copyAccBtn").textContent = d.copyBtn;
+        document.getElementById("trxInput").placeholder = d.trxPh;
+        document.getElementById("confirmLocalBtn").textContent = d.confirmLocal;
+        document.getElementById("ordersBtn").textContent = d.ordersBtn;
+        document.getElementById("copySummaryBtn").textContent = d.copySummaryBtn;
+        document.getElementById("exportBtn").textContent = d.exportBtn;
+        document.getElementById("clearBtn").textContent = d.clearBtn;
+        applyCurrency(currSelect.value);
+        syncNetPill();
+        safeSet("mizan_pay_lang", code);
+      }
+
+      function setMsg(text, ok) {
+        msgEl.style.color = ok === false ? "#fca5a5" : "#6ee7b7";
+        msgEl.textContent = text;
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+      }
+
+      function getBuyer() {
+        return {
+          name: document.getElementById("buyerName").value.trim(),
+          email: document.getElementById("buyerEmail").value.trim(),
+          country: document.getElementById("buyerCountry").value.trim(),
+          city: document.getElementById("buyerCity").value.trim()
+        };
+      }
+
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      function readOrders() {
+        try { return JSON.parse(localStorage.getItem("mizan_global_orders") || "[]"); }
+        catch (_) { return memoryStore.orders; }
+      }
+
+      function writeOrders(list) {
+        memoryStore.orders = list;
+        try { localStorage.setItem("mizan_global_orders", JSON.stringify(list)); } catch (_) {}
+      }
+
+      function buildOrderSummary(order) {
+        return [
+          "Product: " + order.product,
+          "Channel: " + order.channel,
+          "Client: " + (order.buyer?.name || "-"),
+          "Email: " + (order.buyer?.email || "-"),
+          "Location: " + (order.buyer?.country || "-") + " / " + (order.buyer?.city || "-"),
+          "Amount: " + (order.amountFormatted || "$17.00"),
+          order.trx ? "Transfer Ref: " + order.trx : "Payment: Pending international confirmation",
+          "Language: " + order.lang,
+          "Date: " + order.date
+        ].join("\n");
+      }
+
+      async function dispatchOrder(order) {
+        const orders = readOrders();
+        orders.unshift(order);
+        writeOrders(orders);
+
+        const target = CONFIG.webhookUrl || (CONFIG.orderEmail ? "https://formsubmit.co/ajax/" + encodeURIComponent(CONFIG.orderEmail) : "");
+        if (!target || !navigator.onLine) return false;
+
+        try {
+          const res = await fetch(target, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ _subject: "Mizan Order (" + order.channel + ") - " + (order.buyer?.name || "Buyer"), ...order })
+          });
+          return res.ok;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      async function handleGlobalOrder() {
+        const d = I18N[langSelect.value] || I18N.ar;
+        const buyer = getBuyer();
+        if (!buyer.name || !isValidEmail(buyer.email) || !buyer.country) {
+          setMsg(d.needInfo, false);
+          return;
+        }
+
+        const btn = document.getElementById("globalPayBtn");
+        btn.disabled = true;
+        const curr = currSelect.value;
+        const amountFormatted = formatPrice(curr);
+        const order = {
+          channel: "international_order_confirm",
+          product: "Mizan Smart Accountant (Full Edition)",
+          currency: curr,
+          amountFormatted: amountFormatted,
+          buyer: buyer,
+          lang: langSelect.value,
+          date: new Date().toISOString()
+        };
+
+        const summary = buildOrderSummary(order);
+        briefText.textContent = summary;
+        briefBox.classList.add("open");
+        copyText(summary);
+
+        const sent = await dispatchOrder(order);
+        setMsg((sent ? d.savedSent : d.savedOffline) + " (" + amountFormatted + ")", true);
+        renderOrders();
+        btn.disabled = false;
+      }
+
+      async function handleLocalOrder() {
+        const d = I18N[langSelect.value] || I18N.ar;
+        const buyer = getBuyer();
+        const trx = document.getElementById("trxInput").value.trim();
+        if (!trx) { setMsg(d.needTrx, false); return; }
+
+        const btn = document.getElementById("confirmLocalBtn");
+        btn.disabled = true;
+        const order = {
+          channel: "local_nile_bank_62501847",
+          product: "Mizan Smart Accountant (Full Edition)",
+          bank: CONFIG.bankNameAr,
+          account: CONFIG.bankAccount,
+          trx: trx,
+          buyer: buyer,
+          lang: langSelect.value,
+          date: new Date().toISOString()
+        };
+
+        const summary = buildOrderSummary(order);
+        briefText.textContent = summary;
+        briefBox.classList.add("open");
+        copyText(summary);
+
+        const sent = await dispatchOrder(order);
+        setMsg(sent ? d.savedSent : d.savedOffline, true);
+        renderOrders();
+        if (navigator.onLine && CONFIG.downloadUrl) {
+          window.open(CONFIG.downloadUrl, "_blank", "noopener");
+        }
+        btn.disabled = false;
+      }
+
+      function renderOrders() {
+        const d = I18N[langSelect.value] || I18N.ar;
+        const orders = readOrders();
+        const list = document.getElementById("ordersList");
+        if (!orders.length) { list.textContent = d.noOrders; return; }
+        list.innerHTML = orders.map(function (o, i) {
+          return '<div class="order-item"><strong>#' + (i + 1) + ' • ' + o.channel + '</strong> — ' + (o.buyer?.name || "-") + ' (' + (o.buyer?.country || "-") + ')<br><span style="color:var(--muted)">' + (o.buyer?.email || "-") + (o.amountFormatted ? ' • ' + o.amountFormatted : '') + (o.trx ? ' • TRX: ' + o.trx : '') + ' • ' + o.date + '</span></div>';
+        }).join("");
+      }
+
+      langSelect.addEventListener("change", function () { applyLang(langSelect.value); });
+      currSelect.addEventListener("change", function () { applyCurrency(currSelect.value); });
+      document.getElementById("globalPayBtn").addEventListener("click", handleGlobalOrder);
+      document.getElementById("confirmLocalBtn").addEventListener("click", handleLocalOrder);
+      document.getElementById("copyAccBtn").addEventListener("click", function () {
+        const d = I18N[langSelect.value] || I18N.ar;
+        copyText(CONFIG.bankAccount);
+        setMsg(d.copied + ": " + CONFIG.bankAccount, true);
+      });
+      document.getElementById("copyBriefBtn").addEventListener("click", function () {
+        const d = I18N[langSelect.value] || I18N.ar;
+        copyText(briefText.textContent || "");
+        setMsg(d.copiedOrder, true);
+      });
+      document.getElementById("ordersBtn").addEventListener("click", function () {
+        renderOrders();
+        document.getElementById("ordersPanel").classList.toggle("open");
+      });
+      document.getElementById("copySummaryBtn").addEventListener("click", function () {
+        const d = I18N[langSelect.value] || I18N.ar;
+        const orders = readOrders();
+        if (!orders.length) { setMsg(d.noOrders, false); return; }
+        copyText(buildOrderSummary(orders[0]));
+        setMsg(d.copiedOrder, true);
+      });
+      document.getElementById("exportBtn").addEventListener("click", function () {
+        const blob = new Blob([JSON.stringify(readOrders(), null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "mizan-orders.json";
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      });
+      document.getElementById("clearBtn").addEventListener("click", function () {
+        const d = I18N[langSelect.value] || I18N.ar;
+        writeOrders([]);
+        renderOrders();
+        setMsg(d.cleared, true);
+      });
+
+      window.addEventListener("online", syncNetPill);
+      window.addEventListener("offline", syncNetPill);
+
+      const savedLang = safeGet("mizan_pay_lang", "ar");
+      const savedCurr = safeGet("mizan_pay_curr", "USD");
+      langSelect.value = I18N[savedLang] ? savedLang : "ar";
+      currSelect.value = RATES[savedCurr] ? savedCurr : "USD";
+      applyLang(langSelect.value);
+    })();
+  </script>
+</body>
+</html>
+      </select>
 
         <select id="currencySelect" aria-label="Currency">
           <option value="USD" data-rate="1" data-symbol="$">USD ($)</option>
