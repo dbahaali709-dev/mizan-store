@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">ميزان المحاسب الذكي — بوابة الدفع والطلبات العالمية</title>
+  <style>
+    :root{
+      --bg:#0b0f17;--surface:#111726;--card:#151d2e;
+      --gold:#d4af37;--gold2:#f5df8a;--emerald:#10b981;
+      --text:#f8fafc;--muted:#94a3b8;--border:rgba(212,175,55,.28);
+    }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+    body{background:var(--bg);color:var(--text);min-height:100vh;padding:18px;display:flex;justify-content:center;align-items:center}
+    .box{width:100%;max-width:600px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+    .tag{display:inline-block;background:rgba(16,185,129,.16);color:#6ee7b7;border:1px solid rgba(16,185,129,.35);padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700}
+    select,input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px}
+    .lang-wrap{min-width:180px}
+    h1{font-size:23px;color:var(--gold2);margin-bottom:6px}
+    .desc{color:var(--muted);font-size:13.5px;line-height:1.65;margin-bottom:14px}
+    .price-row{display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 15px;margin-bottom:14px}
+    .price{font-size:26px;font-weight:900;color:var(--gold2)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+    @media (max-width:540px){.grid{grid-template-columns:1fr}}
+    label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+    .field{margin-bottom:10px}
+    .btn{display:block;width:100%;text-align:center;text-decoration:none;border:none;border-radius:12px;padding:12px 15px;font-weight:800;font-size:14px;cursor:pointer;margin-bottom:9px}
+    .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0b0f17}
+    .btn-em{background:var(--emerald);color:#052e16}
+    .btn-ghost{background:var(--surface);color:var(--gold2);border:1px solid var(--border)}
+    .local{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:13px;margin-top:8px;font-size:13px}
+    .msg{margin-top:8px;font-size:13px;min-height:20px;line-height:1.5}
+    .orders-panel{display:none;margin-top:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;font-size:12px}
+    .orders-panel.open{display:block}
+    .order-item{border-bottom:1px solid rgba(255,255,255,.08);padding:8px 0}
+    .order-item:last-child{border-bottom:none}
+    .row-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+    .row-actions .btn{margin-bottom:0;flex:1;min-width:120px}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="top">
+      <span id="txtTag" class="tag">منتج رقمي • تسليم فوري</span>
+      <div class="lang-wrap">
+        <select id="langSelect" aria-label="Language" onchange="applyLang(this.value)">
+          <option value="ar">العربية (AR)</option>
+          <option value="en">English (EN)</option>
+          <option value="fr">Français (FR)</option>
+          <option value="es">Español (ES)</option>
+          <option value="zh">中文 (ZH)</option>
+          <option value="he">עברית (HE)</option>
+          <option value="it">Italiano (IT)</option>
+          <option value="sw">Kiswahili (SW)</option>
+        </select>
+      </div>
+    </div>
+
+    <h1 id="txtTitle">ميزان المحاسب الذكي للمغترب (نسخة كاملة)</h1>
+    <p id="txtDesc" class="desc">تطبيق ويب تقدمي (PWA) يعمل بدون إنترنت لإدارة المصروفات، الأهداف الادخارية، وتحويل العملات.</p>
+
+    <div class="price-row">
+      <span id="txtPriceLabel">السعر</span>
+      <span class="price">$17.00</span>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label id="lblName" for="buyerName">الاسم الكامل</label>
+        <input id="buyerName" type="text" />
+      </div>
+      <div class="field">
+        <label id="lblEmail" for="buyerEmail">البريد الإلكتروني</label>
+        <input id="buyerEmail" type="email" />
+      </div>
+      <div class="field">
+        <label id="lblCountry" for="buyerCountry">الدولة</label>
+        <input id="buyerCountry" type="text" />
+      </div>
+      <div class="field">
+        <label id="lblCity" for="buyerCity">المدينة</label>
+        <input id="buyerCity" type="text" />
+      </div>
+    </div>
+
+    <button id="globalPayBtn" class="btn btn-gold" type="button" onclick="startGlobalOrder()">شراء دولي فوري ($17)</button>
+
+    <div class="desc" id="extNote" style="margin:0 0 12px">من خارج السودان: اضغط الزر، وسنرسل لك تعليمات الدفع (Western Union أو USDT) على بريدك لإتمام الطلب.</div>
+
+    <div class="local">
+      <strong id="txtLocalTitle">تحويل محلي (بنك النيل):</strong>
+      <div style="color:var(--muted);margin-top:4px">
+        <span id="lblBankak">بنك النيل</span>: <strong id="bankakAcc" style="color:var(--gold2)"></strong>
+        <button type="button" class="btn btn-ghost" id="copyBtn" style="display:inline-block;width:auto;padding:6px 12px;margin:0 8px;font-size:12px" onclick="copyAcc()">نسخ الحساب</button>
+        <span style="display:none"><span id="lblOocash"></span><span id="oocashAcc"></span></span>
+      </div>
+      <div class="field" style="margin-top:8px;margin-bottom:8px">
+        <input id="trxInput" type="text" />
+      </div>
+      <button id="confirmLocalBtn" class="btn btn-em" type="button" onclick="confirmLocalOrder()">تأكيد الطلب وفتح التحميل</button>
+    </div>
+
+    <div class="row-actions" id="adminRow" style="display:none">
+      <button id="ordersBtn" class="btn btn-ghost" type="button" onclick="toggleOrders()">سجل الطلبات</button>
+      <button id="exportBtn" class="btn btn-ghost" type="button" onclick="exportOrders()">تصدير JSON</button>
+    </div>
+
+    <div id="msg" class="msg"></div>
+
+    <div id="ordersPanel" class="orders-panel">
+      <div id="ordersList"></div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      orderEmail: "dbahaali709@gmail.com",
+      webhookUrl: "",
+      checkoutUrl: "https://dbahaali709-dev.github.io/mizan-store/",
+      downloadUrl: "https://dbahaali709-dev.github.io/mizan-store/",
+      bankak: "62501847",   // بنك النيل
+      oocash: ""
+    };
+
+    const I18N = {
+      ar: {
+        dir:"rtl", pageTitle:"ميزان المحاسب الذكي — بوابة الدفع والطلبات العالمية",
+        tag:"منتج رقمي • تسليم فوري",
+        title:"ميزان المحاسب الذكي للمغترب (نسخة كاملة)",
+        desc:"تطبيق ويب تقدمي (PWA) يعمل بدون إنترنت لإدارة المصروفات، الأهداف الادخارية، وتحويل العملات.",
+        priceLabel:"السعر", nameLabel:"الاسم الكامل", emailLabel:"البريد الإلكتروني",
+        countryLabel:"الدولة", cityLabel:"المدينة",
+        namePh:"مثال: بهاء الدين علي", emailPh:"name@example.com", countryPh:"السودان / السعودية / تركيا...", cityPh:"المدينة",
+        payGlobal:"شراء دولي فوري ($17)", localTitle:"تحويل محلي (بنك النيل):",
+        bankakLabel:"بنك النيل", oocashLabel:"أوو كاش", trxPh:"أدخل رقم إشعار التحويل هنا",
+        confirmLocal:"تأكيد الطلب وفتح التحميل", ordersBtn:"سجل الطلبات", exportBtn:"تصدير JSON",
+        needInfo:"يرجى إدخال الاسم والبريد الإلكتروني والدولة.",
+        needTrx:"اكتب رقم إشعار التحويل أولاً.",
+        savedSent:"تم تسجيل الطلب وإرساله. جاري المتابعة...",
+        savedOffline:"تم حفظ الطلب محلياً (سيُرسل عند توفر الإنترنت).",
+        noOrders:"لا توجد طلبات محفوظة بعد.",
+        pendingGlobal:"تم استلام طلبك. سنرسل لك تعليمات الدفع على بريدك الإلكتروني خلال ساعات.",
+        extNote:"من خارج السودان: اضغط الزر، وسنرسل لك تعليمات الدفع (Western Union أو USDT) على بريدك لإتمام الطلب.",
+        pending:"تم استلام طلبك. سنتحقق من الدفع ونرسل رابط التطبيق إلى بريدك الإلكتروني قريباً."
+      },
+      en: {
+        dir:"ltr", pageTitle:"Mizan Smart Accountant — Global Checkout",
+        tag:"Digital Product • Instant Delivery",
+        title:"Mizan Smart Accountant for Expats (Full Edition)",
+        desc:"Offline-capable Progressive Web App for expenses, savings goals, and multi-currency tracking.",
+        priceLabel:"Price", nameLabel:"Full Name", emailLabel:"Email",
+        countryLabel:"Country", cityLabel:"City",
+        namePh:"Full name", emailPh:"name@example.com", countryPh:"Country", cityPh:"City",
+        payGlobal:"Instant Global Checkout ($17)", localTitle:"Local Transfer (Nile Bank):",
+        bankakLabel:"Nile Bank", oocashLabel:"O Cache", trxPh:"Enter transfer receipt number",
+        confirmLocal:"Confirm Order & Open Download", ordersBtn:"Orders Log", exportBtn:"Export JSON",
+        needInfo:"Please enter name, email, and country.",
+        needTrx:"Please enter the transfer reference first.",
+        savedSent:"Order recorded and sent. Redirecting...",
+        savedOffline:"Order saved locally (will sync when online).",
+        noOrders:"No saved orders yet.",
+        pendingGlobal:"Order received. We will email you the payment instructions within hours.",
+        extNote:"Outside Sudan: press the button and we will email you payment instructions (Western Union or USDT) to complete your order.",
+        pending:"Order received. We will verify the payment and email you the app link shortly."
+      },
+      fr: {
+        dir:"ltr", pageTitle:"Mizan Smart Accountant — Paiement mondial",
+        tag:"Produit numérique • Livraison instantanée",
+        title:"Mizan Smart Accountant (Édition Complète)",
+        desc:"Application PWA hors ligne pour dépenses, objectifs d'épargne et devises.",
+        priceLabel:"Prix", nameLabel:"Nom complet", emailLabel:"E-mail",
+        countryLabel:"Pays", cityLabel:"Ville",
+        namePh:"Nom complet", emailPh:"nom@exemple.com", countryPh:"Pays", cityPh:"Ville",
+        payGlobal:"Paiement international ($17)", localTitle:"Transfert local (Nile Bank) :",
+        bankakLabel:"Nile Bank", oocashLabel:"O Cache", trxPh:"Numéro de reçu",
+        confirmLocal:"Confirmer et télécharger", ordersBtn:"Commandes", exportBtn:"Exporter JSON",
+        needInfo:"Veuillez saisir nom, e-mail et pays.", needTrx:"Entrez la référence du transfert.",
+        savedSent:"Commande enregistrée et envoyée.", savedOffline:"Commande enregistrée hors ligne.",
+        noOrders:"Aucune commande enregistrée."
+      },
+      es: {
+        dir:"ltr", pageTitle:"Mizan Smart Accountant — Pago global",
+        tag:"Producto digital • Entrega inmediata",
+        title:"Mizan Smart Accountant (Edición Completa)",
+        desc:"App PWA sin conexión para gastos, metas de ahorro y divisas.",
+        priceLabel:"Precio", nameLabel:"Nombre completo", emailLabel:"Correo electrónico",
+        countryLabel:"País", cityLabel:"Ciudad",
+        namePh:"Nombre completo", emailPh:"correo@ejemplo.com", countryPh:"País", cityPh:"Ciudad",
+        payGlobal:"Pago internacional ($17)", localTitle:"Transferencia local (Nile Bank):",
+        bankakLabel:"Nile Bank", oocashLabel:"O Cache", trxPh:"Número de comprobante",
+        confirmLocal:"Confirmar y descargar", ordersBtn:"Pedidos", exportBtn:"Exportar JSON",
+        needInfo:"Ingresa nombre, correo y país.", needTrx:"Ingresa el número de transferencia.",
+        savedSent:"Pedido guardado y enviado.", savedOffline:"Pedido guardado sin conexión.",
+        noOrders:"Sin pedidos guardados."
+      },
+      zh: {
+        dir:"ltr", pageTitle:"Mizan 智能会计 — 全球支付",
+        tag:"数字产品 • 即时交付",
+        title:"Mizan 智能会计（完整版）",
+        desc:"支持离线的 PWA 应用，用于记账、储蓄目标与多币种换算。",
+        priceLabel:"价格", nameLabel:"姓名", emailLabel:"电子邮箱",
+        countryLabel:"国家", cityLabel:"城市",
+        namePh:"请输入姓名", emailPh:"name@example.com", countryPh:"国家", cityPh:"城市",
+        payGlobal:"立即国际支付 ($17)", localTitle:"本地转账 (Nile Bank)：",
+        bankakLabel:"Nile Bank", oocashLabel:"O Cache", trxPh:"输入转账凭证号",
+        confirmLocal:"确认订单并下载", ordersBtn:"订单记录", exportBtn:"导出 JSON",
+        needInfo:"请填写姓名、邮箱和国家。", needTrx:"请先输入转账凭证号。",
+        savedSent:"订单已保存并发送。", savedOffline:"订单已离线保存。",
+        noOrders:"暂无订单。"
+      },
+      he: {
+        dir:"rtl", pageTitle:"Mizan Smart Accountant — תשלום עולמי",
+        tag:"מוצר דיגיטלי • מסירה מיידית",
+        title:"Mizan Smart Accountant (מהדורה מלאה)",
+        desc:"אפליקציית PWA לא מקוונת לניהול הוצאות, יעדי חיסכון והמרת מטבעות.",
+        priceLabel:"מחיר", nameLabel:"שם מלא", emailLabel:"אימייל",
+        countryLabel:"מדינה", cityLabel:"עיר",
+        namePh:"שם מלא", emailPh:"name@example.com", countryPh:"מדינה", cityPh:"עיר",
+        payGlobal:"תשלום בינלאומי ($17)", localTitle:"העברה מקומית (Nile Bank):",
+        bankakLabel:"Nile Bank", oocashLabel:"O Cache", trxPh:"מספר אסמכתא",
+        confirmLocal:"אישור והורדה", ordersBtn:"הזמנות", exportBtn:"ייצוא JSON",
+        needInfo:"נא למלא שם, אימייל ומדינה.", needTrx:"נא להזין מספר אסמכתא.",
+        savedSent:"ההזמנה נשמרה ונשלחה.", savedOffline:"ההזמנה נשמרה מקומית.",
+        noOrders:"אין הזמנות שמורות."
+      },
+      it: {
+        dir:"ltr", pageTitle:"Mizan Smart Accountant — Checkout globale",
+        tag:"Prodotto digitale • Consegna immediata",
+        title:"Mizan Smart Accountant (Edizione Completa)",
+        desc:"PWA offline per spese, obiettivi di risparmio e valute.",
+        priceLabel:"Prezzo", nameLabel:"Nome completo", emailLabel:"Email",
+        countryLabel:"Paese", cityLabel:"Città",
+        namePh:"Nome completo", emailPh:"nome@esempio.com", countryPh:"Paese", cityPh:"Città",
+        payGlobal:"Pagamento globale ($17)", localTitle:"Bonifico locale (Nile Bank):",
+        bankakLabel:"Nile Bank", oocashLabel:"O Cache", trxPh:"Numero ricevuta",
+        confirmLocal:"Conferma e scarica", ordersBtn:"Ordini", exportBtn:"Esporta JSON",
+        needInfo:"Inserisci nome, email e paese.", needTrx:"Inserisci il riferimento.",
+        savedSent:"Ordine salvato e inviato.", savedOffline:"Ordine salvato offline.",
+        noOrders:"Nessun ordine salvato."
+      },
+      sw: {
+        dir:"ltr", pageTitle:"Mizan Smart Accountant — Malipo ya Kimataifa",
+        tag:"Bidhaa ya Kidijitali • Uwasilishaji wa Papo Hapo",
+        title:"Mizan Smart Accountant (Toleo Kamili)",
+        desc:"PWA inayofanya kazi nje ya mtandao kwa matumizi, akiba na sarafu.",
+        priceLabel:"Bei", nameLabel:"Jina kamili", emailLabel:"Barua pepe",
+        countryLabel:"Nchi", cityLabel:"Mji",
+        namePh:"Jina kamili", emailPh:"jina@mfano.com", countryPh:"Nchi", cityPh:"Mji",
+        payGlobal:"Malipo ya Kimataifa ($17)", localTitle:"Uhamisho wa Ndani (Nile Bank):",
+        bankakLabel:"Nile Bank", oocashLabel:"O Cache", trxPh:"Namba ya muamala",
+        confirmLocal:"Thibitisha na Pakua", ordersBtn:"Oda", exportBtn:"Hamisha JSON",
+        needInfo:"Weka jina, barua pepe na nchi.", needTrx:"Weka namba ya muamala.",
+        savedSent:"Oda imehifadhiwa na kutumwa.", savedOffline:"Oda imehifadhiwa nje ya mtandao.",
+        noOrders:"Hakuna oda zilizohifadhiwa."
+      }
+    };
+
+    const langSelect = document.getElementById("langSelect");
+    const msgEl = document.getElementById("msg");
+    document.getElementById("bankakAcc").textContent = CONFIG.bankak;
+    document.getElementById("oocashAcc").textContent = CONFIG.oocash;
+
+    function applyLang(code) {
+      const d = I18N[code] || I18N.ar;
+      document.documentElement.lang = code;
+      document.documentElement.dir = d.dir;
+      document.title = d.pageTitle;
+      document.getElementById("txtTag").textContent = d.tag;
+      document.getElementById("txtTitle").textContent = d.title;
+      document.getElementById("txtDesc").textContent = d.desc;
+      document.getElementById("extNote").textContent = d.extNote || I18N.en.extNote;
+      document.getElementById("copyBtn").textContent = code === "ar" ? "نسخ الحساب" : "Copy";
+      document.getElementById("txtPriceLabel").textContent = d.priceLabel;
+      document.getElementById("lblName").textContent = d.nameLabel;
+      document.getElementById("lblEmail").textContent = d.emailLabel;
+      document.getElementById("lblCountry").textContent = d.countryLabel;
+      document.getElementById("lblCity").textContent = d.cityLabel;
+      document.getElementById("buyerName").placeholder = d.namePh;
+      document.getElementById("buyerEmail").placeholder = d.emailPh;
+      document.getElementById("buyerCountry").placeholder = d.countryPh;
+      document.getElementById("buyerCity").placeholder = d.cityPh;
+      document.getElementById("globalPayBtn").textContent = d.payGlobal;
+      document.getElementById("txtLocalTitle").textContent = d.localTitle;
+      document.getElementById("lblBankak").textContent = d.bankakLabel;
+      document.getElementById("lblOocash").textContent = d.oocashLabel;
+      document.getElementById("trxInput").placeholder = d.trxPh;
+      document.getElementById("confirmLocalBtn").textContent = d.confirmLocal;
+      document.getElementById("ordersBtn").textContent = d.ordersBtn;
+      document.getElementById("exportBtn").textContent = d.exportBtn;
+      try { localStorage.setItem("mizan_pay_lang", code); } catch (_) {}
+    }
+
+    function getBuyer() {
+      return {
+        name: document.getElementById("buyerName").value.trim(),
+        email: document.getElementById("buyerEmail").value.trim(),
+        country: document.getElementById("buyerCountry").value.trim(),
+        city: document.getElementById("buyerCity").value.trim()
+      };
+    }
+
+    async function dispatchOrder(order) {
+      const orders = JSON.parse(localStorage.getItem("mizan_global_orders") || "[]");
+      orders.unshift(order);
+      localStorage.setItem("mizan_global_orders", JSON.stringify(orders));
+
+      const target = CONFIG.webhookUrl || (CONFIG.orderEmail ? `https://formsubmit.co/ajax/${encodeURIComponent(CONFIG.orderEmail)}` : "");
+      if (!target || !navigator.onLine) return false;
+
+      try {
+        const res = await fetch(target, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            _subject: "طلب جديد - ميزان المحاسب الذكي",
+            channel: order.channel,
+            trx: order.trx || "-",
+            name: order.buyer.name, email: order.buyer.email,
+            country: order.buyer.country, city: order.buyer.city,
+            date: order.date
+          })
+        });
+        return res.ok;
+      } catch {
+        return false;
+      }
+    }
+
+    function setMsg(text, ok = true) {
+      msgEl.style.color = ok ? "#6ee7b7" : "#fca5a5";
+      msgEl.textContent = text;
+    }
+
+    async function startGlobalOrder() {
+      const d = I18N[langSelect.value] || I18N.ar;
+      const buyer = getBuyer();
+      if (!buyer.name || !buyer.email || !buyer.country) return setMsg(d.needInfo, false);
+
+      const order = { channel: "global_9usd", buyer, date: new Date().toISOString() };
+      const sent = await dispatchOrder(order);
+      setMsg(sent ? (d.pendingGlobal || I18N.en.pendingGlobal) : d.savedOffline, true);
+      renderOrders();
+    }
+
+    async function confirmLocalOrder() {
+      const d = I18N[langSelect.value] || I18N.ar;
+      const buyer = getBuyer();
+      if (!buyer.name || !buyer.email || !buyer.country) return setMsg(d.needInfo, false);
+      const trx = document.getElementById("trxInput").value.trim();
+      if (!trx) return setMsg(d.needTrx, false);
+
+      const order = { channel: "local_bankak_oocash", trx, buyer, date: new Date().toISOString() };
+      const sent = await dispatchOrder(order);
+      setMsg(sent ? (d.pending || I18N.en.pending) : d.savedOffline, true);
+      renderOrders();
+    }
+
+    function renderOrders() {
+      const d = I18N[langSelect.value] || I18N.ar;
+      const orders = JSON.parse(localStorage.getItem("mizan_global_orders") || "[]");
+      const list = document.getElementById("ordersList");
+      if (!orders.length) { list.textContent = d.noOrders; return; }
+      list.innerHTML = orders.map((o, i) => `
+        <div class="order-item">
+          <strong>#${i + 1} • ${o.channel}</strong> — ${o.buyer?.name || "-"} (${o.buyer?.country || "-"})<br>
+          <span style="color:var(--muted)">${o.buyer?.email || "-"} ${o.trx ? "• TRX: " + o.trx : ""} • ${o.date}</span>
+        </div>
+      `).join("");
+    }
+
+    function copyAcc() {
+      const t = CONFIG.bankak;
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => setMsg(t, true)).catch(() => setMsg(t, true));
+      else setMsg(t, true);
+    }
+
+    function toggleOrders() {
+      renderOrders();
+      document.getElementById("ordersPanel").classList.toggle("open");
+    }
+
+    function exportOrders() {
+      const blob = new Blob([localStorage.getItem("mizan_global_orders") || "[]"], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "mizan-orders.json";
+      a.click();
+    }
+
+    if (location.hash === "#admin") document.getElementById("adminRow").style.display = "flex";
+
+    let savedLang = "ar";
+    try { savedLang = localStorage.getItem("mizan_pay_lang") || "ar"; } catch (_) {}
+    langSelect.value = I18N[savedLang] ? savedLang : "ar";
+    applyLang(langSelect.value);
+  </script>
+</body>
+</html>
