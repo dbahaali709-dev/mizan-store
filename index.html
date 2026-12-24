@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">متجر ميزان بهاء العالمي — تاليا العالمية</title>
+  <meta name="theme-color" content="#0b0f17" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #111726;
+      --surface2: #172036;
+      --gold: #d4af37;
+      --gold2: #f5df8a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(212, 175, 55, 0.3);
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #162038 0%, var(--bg) 62%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px 12px 44px;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 840px; margin: 0 auto; }
+    .bar {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px 16px; margin-bottom: 16px;
+    }
+    .brand { font-weight: 800; color: var(--gold2); font-size: 15px; }
+    .lang-box { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    select, button, input {
+      font-family: inherit; font-size: 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface2); color: var(--text);
+      padding: 9px 12px; outline: none;
+    }
+    button { cursor: pointer; font-weight: 700; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: 24px 20px; box-shadow: 0 22px 60px rgba(0,0,0,0.45);
+    }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 700; color: var(--gold2);
+      background: rgba(212,175,55,0.14); border: 1px solid var(--border);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+    }
+    h1 { font-size: 25px; margin-bottom: 8px; }
+    .desc { color: var(--muted); margin-bottom: 18px; }
+    .price-box {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px 18px; margin-bottom: 18px;
+    }
+    .price { font-size: 32px; font-weight: 900; color: var(--gold2); }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .tab.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #0b0f17; border-color: transparent;
+    }
+    .panel {
+      display: none; background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; margin-bottom: 14px;
+    }
+    .panel.active { display: block; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    @media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+    .info-box {
+      background: rgba(11,15,23,0.65); border: 1px dashed var(--border);
+      border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; font-size: 13.5px;
+    }
+    .pay-btn {
+      width: 100%; padding: 14px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), var(--gold2)); color: #0b0f17; font-size: 15px; font-weight: 800;
+    }
+    .msg {
+      display: none; margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+      background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.45); color: #dcfce7; font-size: 14px;
+    }
+    .msg.show { display: block; }
+    .orders {
+      margin-top: 16px; background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 14px;
+    }
+    .orders-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .order-item { font-size: 13px; color: var(--muted); padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="bar">
+      <div class="brand" id="brandText">متجر ميزان بهاء العالمي · تاليا العالمية</div>
+      <div class="lang-box">
+        <input id="langFilter" type="text" placeholder="ابحث عن لغة / Search language" style="width:190px;" />
+        <select id="langSelect" aria-label="World Languages"></select>
+      </div>
+    </header>
+
+    <main class="card">
+      <span class="badge" id="badgeText">Mizan Smart Accountant · Global & Local</span>
+      <h1 id="titleText">تطبيق ميزان المحاسب الذكي للمغترب</h1>
+      <p class="desc" id="descText">نسخة المتجر الموحدة للعملاء في الداخل والخارج مع دعم لغات العالم وتسجيل الطلبات تلقائياً.</p>
+
+      <div class="price-box">
+        <span id="priceLabel">السعر المعتمد</span>
+        <span class="price">$17.00</span>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab active" id="tabGlobal" onclick="setMode('global')">الدفع الخارجي</button>
+        <button type="button" class="tab" id="tabLocal" onclick="setMode('local')">الدفع الداخلي (بنكك / النيل / التضامن / أوو كاش)</button>
+      </div>
+
+      <section class="panel active" id="panelGlobal">
+        <div class="grid2">
+          <input id="gName" type="text" placeholder="الاسم الكامل / Full Name" />
+          <input id="gEmail" type="email" placeholder="البريد الإلكتروني / Email" />
+        </div>
+        <div class="grid2">
+          <select id="gChannel">
+            <option value="Western Union">Western Union</option>
+            <option value="USDT">USDT</option>
+          </select>
+          <input id="gCountry" type="text" placeholder="الدولة / Country" />
+        </div>
+        <div class="info-box" id="globalNote">
+        </div>
+        <button type="button" class="pay-btn" id="btnGlobal" onclick="saveOrder('global')">تسجيل طلب الشراء الخارجي — $17.00</button>
+      </section>
+
+      <section class="panel" id="panelLocal">
+        <div class="grid2">
+          <select id="lWallet" onchange="updateLocalInfo()">
+            <option value="bankak">بنكك — بنك الخرطوم (BAKHSDKH)</option>
+            <option value="ocash">أوو كاش — بنك أم درمان الوطني (OMDBSDKH)</option>
+            <option value="nile">بنك النيل للتجارة والتنمية (NILESDKH)</option>
+            <option value="tadamon">بنك التضامن الإسلامي (TISBSDKH)</option>
+          </select>
+          <input id="lPhone" type="tel" placeholder="رقم الهاتف / Phone" />
+        </div>
+        <div class="info-box" id="localAccountInfo"></div>
+        <div class="grid2">
+          <input id="lEmail" type="email" placeholder="البريد الإلكتروني / Email" />
+        </div>
+        <div class="grid2">
+          <input id="lRef" type="text" placeholder="رقم الإشعار أو المرجع / Ref" />
+          <input id="lName" type="text" placeholder="اسم المحوّل / Sender Name" />
+        </div>
+        <button type="button" class="pay-btn" id="btnLocal" onclick="saveOrder('local')">تسجيل إشعار الدفع الداخلي</button>
+      </section>
+
+      <div class="msg" id="msgBox"></div>
+
+      <section class="orders">
+        <div class="orders-head">
+          <strong id="ordersTitle">طلباتك</strong>
+          <button type="button" onclick="exportOrders()" id="btnExport">تصدير JSON</button>
+        </div>
+        <div id="ordersList"></div>
+      </section>
+    </main>
+
+    <footer id="footerText">© متجر ميزان بهاء العالمي — تاليا العالمية (Talia Global)</footer>
+  </div>
+
+  <script>
+    const WORLD_LANGUAGES = [
+      ["ar","العربية","rtl"],["en","English","ltr"],["fr","Français","ltr"],["es","Español","ltr"],
+      ["zh","中文 (简体)","ltr"],["zh-TW","中文 (繁體)","ltr"],["he","עברית","rtl"],["it","Italiano","ltr"],
+      ["sw","Kiswahili","ltr"],["de","Deutsch","ltr"],["pt","Português","ltr"],["ru","Русский","ltr"],
+      ["ja","日本語","ltr"],["ko","한국어","ltr"],["tr","Türkçe","ltr"],["fa","فارسی","rtl"],
+      ["ur","اردو","rtl"],["hi","हिन्दी","ltr"],["bn","বাংলা","ltr"],["id","Bahasa Indonesia","ltr"],
+      ["ms","Bahasa Melayu","ltr"],["vi","Tiếng Việt","ltr"],["th","ไทย","ltr"],["nl","Nederlands","ltr"],
+      ["pl","Polski","ltr"],["uk","Українська","ltr"],["ro","Română","ltr"],["el","Ελληνικά","ltr"],
+      ["cs","Čeština","ltr"],["sv","Svenska","ltr"],["da","Dansk","ltr"],["fi","Suomi","ltr"],
+      ["no","Norsk","ltr"],["hu","Magyar","ltr"],["th-alt","ไทย (EN)","ltr"],["am","አማርኛ","ltr"],
+      ["ha","Hausa","ltr"],["yo","Yorùbá","ltr"],["ig","Igbo","ltr"],["zu","isiZulu","ltr"],
+      ["af","Afrikaans","ltr"],["sq","Shqip","ltr"],["hy","Հայերեն","ltr"],["az","Azərbaycan","ltr"],
+      ["eu","Euskara","ltr"],["be","Беларуская","ltr"],["bs","Bosanski","ltr"],["bg","Български","ltr"],
+      ["my","မြန်မာ","ltr"],["ca","Català","ltr"],["ceb","Cebuano","ltr"],["ny","Chichewa","ltr"],
+      ["co","Corsu","ltr"],["hr","Hrvatski","ltr"],["eo","Esperanto","ltr"],["et","Eesti","ltr"],
+      ["tl","Filipino","ltr"],["fy","Frysk","ltr"],["gl","Galego","ltr"],["ka","ქართული","ltr"],
+      ["gu","ગુજરાતી","ltr"],["ht","Kreyòl Ayisyen","ltr"],["haw","ʻŌlelo Hawaiʻi","ltr"],["hmn","Hmong","ltr"],
+      ["is","Íslenska","ltr"],["jw","Basa Jawa","ltr"],["kn","ಕನ್ನಡ","ltr"],["kk","Қазақ","ltr"],
+      ["km","ខ្មែរ","ltr"],["rw","Kinyarwanda","ltr"],["ky","Кыргызча","ltr"],["lo","ລາວ","ltr"],
+      ["la","Latina","ltr"],["lv","Latviešu","ltr"],["lt","Lietuvių","ltr"],["lb","Lëtzebuergesch","ltr"],
+      ["mk","Македонски","ltr"],["mg","Malagasy","ltr"],["ml","മലയാളം","ltr"],["mt","Malti","ltr"],
+      ["mi","Te Reo Māori","ltr"],["mr","मराठी","ltr"],["mn","Монгол","ltr"],["ne","नेपाली","ltr"],
+      ["or","ଓଡ଼ିଆ","ltr"],["ps","پښتو","rtl"],["pa","ਪੰਜਾਬੀ","ltr"],["sm","Gagana Samoa","ltr"],
+      ["gd","Gàidhlig","ltr"],["sr","Српски","ltr"],["st","Sesotho","ltr"],["sn","Shona","ltr"],
+      ["sd","سنڌي","rtl"],["si","සිංහල","ltr"],["sk","Slovenčina","ltr"],["sl","Slovenščina","ltr"],
+      ["so","Soomaali","ltr"],["su","Basa Sunda","ltr"],["tg","Тоҷикӣ","ltr"],["ta","தமிழ்","ltr"],
+      ["tt","Татар","ltr"],["te","తెలుగు","ltr"],["ug","ئۇيغۇرچە","rtl"],["uz","Oʻzbek","ltr"],
+      ["cy","Cymraeg","ltr"],["xh","isiXhosa","ltr"],["yi","ייִדיש","rtl"],["ku","Kurdî","rtl"]
+    ];
+
+    const ORDER_EMAIL = "dbahaali709@gmail.com";
+
+    // بيانات الدفع (اختيارية): إن تركتها فارغة ترسلها للزبون على بريده
+    const PAY = {
+      "Western Union": "",
+      "USDT": "",
+      bankak: "", ocash: "", nile: "", tadamon: ""
+    };
+
+    function payText(key) {
+      const rtl = document.documentElement.dir === "rtl";
+      if (PAY[key]) return (rtl ? "حوّل $17 إلى: " : "Send $17 to: ") + PAY[key];
+      return rtl ? "سجّل طلبك، وسنرسل لك بيانات الدفع على بريدك." : "Place your order and we will email you the payment details.";
+    }
+
+    const langSelect = document.getElementById("langSelect");
+    const langFilter = document.getElementById("langFilter");
+
+    function populateLanguages(filterText = "") {
+      const q = filterText.trim().toLowerCase();
+      const current = langSelect.value || "ar";
+      const list = WORLD_LANGUAGES.filter(([code, name]) =>
+        !q || name.toLowerCase().includes(q) || code.toLowerCase().includes(q)
+      );
+      langSelect.innerHTML = (list.length ? list : WORLD_LANGUAGES)
+        .map(([code, name, dir]) => `<option value="${code}" data-dir="${dir}">${name}</option>`)
+        .join("");
+      if ([...langSelect.options].some(o => o.value === current)) {
+        langSelect.value = current;
+      }
+      applyLanguageDirection();
+    }
+
+    function applyLanguageDirection() {
+      const opt = langSelect.selectedOptions[0];
+      const code = langSelect.value || "ar";
+      const dir = opt?.dataset?.dir || "ltr";
+      document.documentElement.lang = code;
+      document.documentElement.dir = dir;
+      const isRtl = dir === "rtl";
+      brandText.textContent = isRtl ? "متجر ميزان بهاء العالمي · تاليا العالمية" : "Mizan Baha Global Store · Talia Global";
+      badgeText.textContent = isRtl ? "ميزان المحاسب الذكي · الداخل والخارج" : "Mizan Smart Accountant · Global & Local";
+      titleText.textContent = isRtl ? "تطبيق ميزان المحاسب الذكي للمغترب" : "Mizan Smart Accountant for Expats";
+      priceLabel.textContent = isRtl ? "السعر المعتمد" : "Official Price";
+      tabGlobal.textContent = isRtl ? "الدفع الخارجي" : "Global Checkout";
+      tabLocal.textContent = isRtl ? "الدفع الداخلي (بنكك / النيل / التضامن / أوو كاش)" : "Local (Bankak / Nile / Tadamon / O-Cash)";
+      btnGlobal.textContent = isRtl ? "تسجيل طلب الشراء الخارجي — $17.00" : "Log Global Order — $17.00";
+      btnLocal.textContent = isRtl ? "تسجيل إشعار الدفع الداخلي" : "Log Local Payment Notice";
+      ordersTitle.textContent = isRtl ? "طلباتك" : "Your Orders";
+      btnExport.textContent = isRtl ? "تصدير JSON" : "Export JSON";
+      descText.textContent = isRtl ? "نسخة كاملة من التطبيق. يصلك رابطها على بريدك بعد التأكد من الدفع." : "Full version of the app. The link is emailed to you after payment is verified.";
+      footerText.textContent = isRtl ? "© متجر ميزان بهاء العالمي — تاليا العالمية (Talia Global)" : "© Mizan Baha Global Store — Talia Global";
+      updateGlobalInfo();
+      updateLocalInfo();
+      renderOrders();
+    }
+
+    function updateGlobalInfo() {
+      globalNote.textContent = payText(gChannel.value);
+    }
+
+    gChannel.addEventListener("change", updateGlobalInfo);
+    langFilter.addEventListener("input", () => populateLanguages(langFilter.value));
+    langSelect.addEventListener("change", applyLanguageDirection);
+
+    function setMode(mode) {
+      const g = mode === "global";
+      tabGlobal.classList.toggle("active", g);
+      tabLocal.classList.toggle("active", !g);
+      panelGlobal.classList.toggle("active", g);
+      panelLocal.classList.toggle("active", !g);
+      msgBox.classList.remove("show");
+    }
+
+    function updateLocalInfo() {
+      const k = lWallet.value;
+      localAccountInfo.textContent = payText(k);
+    }
+
+    function getOrders() {
+      try { return JSON.parse(localStorage.getItem("mizan_orders_all_v1") || "[]"); }
+      catch { return []; }
+    }
+
+    function showMsg(ar, en) {
+      msgBox.textContent = document.documentElement.dir === "rtl" ? ar : en;
+      msgBox.classList.add("show");
+    }
+
+    async function saveOrder(kind) {
+      const orders = getOrders();
+      const entry = kind === "global"
+        ? {
+            kind: "GLOBAL",
+            lang: langSelect.value,
+            amount: "$17.00",
+            channel: gChannel.value,
+            name: gName.value.trim(),
+            email: gEmail.value.trim(),
+            country: gCountry.value.trim(),
+            time: new Date().toLocaleString()
+          }
+        : {
+            kind: "LOCAL",
+            lang: langSelect.value,
+            amount: "$17.00",
+            wallet: lWallet.value,
+            email: lEmail.value.trim(),
+            phone: lPhone.value.trim(),
+            ref: lRef.value.trim(),
+            sender: lName.value.trim(),
+            time: new Date().toLocaleString()
+          };
+      const emailInput = kind === "global" ? gEmail : lEmail;
+      if (!entry.email || !emailInput.checkValidity()) {
+        showMsg("اكتب بريداً إلكترونياً صحيحاً.", "Please enter a valid email.");
+        return;
+      }
+      const btn = kind === "global" ? btnGlobal : btnLocal;
+      btn.disabled = true;
+      showMsg("جارٍ إرسال الطلب…", "Sending your order…");
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/" + ORDER_EMAIL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({ _subject: "طلب جديد — متجر ميزان", _captcha: "false", _template: "table", ...entry })
+        });
+        const data = await res.json();
+        if (!res.ok || String(data.success) !== "true") throw new Error(data.message);
+        orders.unshift(entry);
+        try { localStorage.setItem("mizan_orders_all_v1", JSON.stringify(orders)); } catch {}
+        showMsg("وصل طلبك. راجع بريدك خلال 24 ساعة.", "Order received. Check your email within 24 hours.");
+        renderOrders();
+      } catch {
+        showMsg("لم يُرسل الطلب. حاول مرة أخرى.", "Order was not sent. Please try again.");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderOrders() {
+      const orders = getOrders();
+      const isRtl = document.documentElement.dir === "rtl";
+      if (!orders.length) {
+        ordersList.innerHTML = `<div class="order-item">${isRtl ? "لا توجد طلبات مسجلة بعد." : "No orders saved yet."}</div>`;
+        return;
+      }
+      const esc = v => String(v ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+      ordersList.innerHTML = orders.map(o =>
+        `<div class="order-item"><strong>${o.kind}</strong> · [${esc(o.lang)}] · ${esc(o.amount)} · ${esc(o.channel || o.wallet)} · ${esc(o.ref || o.email || o.name)} · <small>${esc(o.time)}</small></div>`
+      ).join("");
+    }
+
+    function exportOrders() {
+      const blob = new Blob([JSON.stringify(getOrders(), null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "mizan-orders.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    populateLanguages();
+    langSelect.value = "ar";
+    applyLanguageDirection();
+    updateLocalInfo();
+  </script>
+</body>
+</html>
